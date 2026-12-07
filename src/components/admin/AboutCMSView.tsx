@@ -5,10 +5,6 @@ import React, { useState } from 'react';
 import {
   Save,
   Loader2,
-  Eye,
-  EyeOff,
-  ArrowUp,
-  ArrowDown,
   Plus,
   Trash2,
   Image as ImageIcon,
@@ -20,7 +16,7 @@ import {
   Globe,
   X,
 } from 'lucide-react';
-import { AboutSettings, AboutSectionConfig, TeamMember, CompanyValue } from '@/lib/about';
+import { AboutSettings, TeamMember, CompanyValue } from '@/lib/about';
 import { AdminConfirmModal } from '@/components/admin/AdminConfirmModal';
 import { SearchableIconPicker } from '@/components/admin/SearchableIconPicker';
 
@@ -38,7 +34,6 @@ interface AboutCMSViewProps {
 }
 
 type AboutSubTab =
-  | 'layout'
   | 'hero'
   | 'story'
   | 'missionVision'
@@ -55,7 +50,7 @@ export default function AboutCMSView({
   teamOnly = false,
   onOpenMediaPicker,
 }: AboutCMSViewProps) {
-  const [subTab, setSubTab] = useState<AboutSubTab>(teamOnly ? 'team' : 'story');
+  const [subTab, setSubTab] = useState<AboutSubTab>(teamOnly ? 'team' : 'hero');
 
   // Delete confirmation modal state
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -107,31 +102,6 @@ export default function AboutCMSView({
       });
     }
     setDeleteTarget(null);
-  };
-
-  // Section reordering
-  const moveSection = (idx: number, direction: 'up' | 'down') => {
-    const list = [...settings.sections].sort((a, b) => a.order - b.order);
-    const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
-    if (targetIdx < 0 || targetIdx >= list.length) return;
-
-    const temp = list[idx];
-    list[idx] = list[targetIdx];
-    list[targetIdx] = temp;
-
-    const reordered: AboutSectionConfig[] = list.map((item, i) => ({
-      ...item,
-      order: i + 1,
-    }));
-
-    setSettings({ ...settings, sections: reordered });
-  };
-
-  const toggleSection = (id: string) => {
-    const updated = settings.sections.map((s) =>
-      s.id === id ? { ...s, enabled: !s.enabled } : s
-    );
-    setSettings({ ...settings, sections: updated });
   };
 
   // Story paragraph handlers
@@ -346,7 +316,6 @@ export default function AboutCMSView({
       {!teamOnly && (
         <div className="flex flex-wrap items-center gap-2 pb-2">
           {[
-            { id: 'layout', label: 'Sections & Order', icon: Eye },
             { id: 'hero', label: 'Hero Banner', icon: Globe },
             { id: 'story', label: 'Our Story', icon: Sparkles },
             { id: 'missionVision', label: 'Mission & Vision', icon: Target },
@@ -375,96 +344,7 @@ export default function AboutCMSView({
       )}
 
       {/* ========================================================= */}
-      {/* SUB-TAB 1: LAYOUT & REORDERING */}
-      {/* ========================================================= */}
-      {subTab === 'layout' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              About Us Sections
-            </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Change the order or hide a section from the About Us page.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            {[...settings.sections]
-              .sort((a, b) => a.order - b.order)
-              .map((section, idx, arr) => (
-                <div
-                  key={section.id}
-                  className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                    section.enabled
-                      ? 'bg-slate-50/70 dark:bg-slate-850/60 border-slate-200 dark:border-slate-800'
-                      : 'bg-slate-100/50 dark:bg-slate-900/40 border-dashed border-slate-300 dark:border-slate-800 opacity-60'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 text-xs font-bold flex items-center justify-center">
-                      {idx + 1}
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                        {section.name}
-                      </h4>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider font-mono">
-                        ID: {section.id}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(section.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
-                        section.enabled
-                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
-                          : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
-                      }`}
-                    >
-                      {section.enabled ? (
-                        <>
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Visible</span>
-                        </>
-                      ) : (
-                        <>
-                          <EyeOff className="w-3.5 h-3.5" />
-                          <span>Hidden</span>
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={idx === 0}
-                      onClick={() => moveSection(idx, 'up')}
-                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="Move Up"
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={idx === arr.length - 1}
-                      onClick={() => moveSection(idx, 'down')}
-                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="Move Down"
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================= */}
-      {/* SUB-TAB 2: HERO HEADER */}
+      {/* SUB-TAB 1: HERO HEADER */}
       {/* ========================================================= */}
       {subTab === 'hero' && (
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">

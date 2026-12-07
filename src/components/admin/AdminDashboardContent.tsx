@@ -23,10 +23,7 @@ import {
   AlertCircle,
   Image as ImageIcon,
   Home,
-  ArrowUp,
-  ArrowDown,
   Globe,
-  Sliders,
   Save,
   Users,
   Building2,
@@ -36,7 +33,7 @@ import {
 import dynamic from 'next/dynamic';
 import { SerializedService, SerializedProject } from '@/lib/cms';
 import { MediaFileDetails, MediaFileMeta } from '@/lib/media';
-import { HomepageSettings, SectionConfig, ProcessSettings, BeforeAfterGalleryItem } from '@/lib/homepage';
+import { HomepageSettings, ProcessSettings, BeforeAfterGalleryItem } from '@/lib/homepage';
 import { AboutSettings } from '@/lib/about';
 import { SerializedTestimonial } from '@/lib/testimonials';
 import { SerializedPricingPackage } from '@/lib/pricing';
@@ -227,8 +224,8 @@ export function AdminDashboardContent() {
   const [fetchingHomepage, setFetchingHomepage] = useState(false);
   const [savingHomepage, setSavingHomepage] = useState(false);
   const [homepageSubTab, setHomepageSubTab] = useState<
-    'layout' | 'beforeAfter' | 'stats' | 'finalCta' | 'services' | 'portfolio' | 'testimonials'
-  >('beforeAfter');
+    'beforeAfter' | 'stats' | 'finalCta' | 'services' | 'portfolio' | 'testimonials'
+  >('stats');
 
   // About Us CMS State
   const [aboutSettings, setAboutSettings] = useState<AboutSettings | null>(null);
@@ -928,36 +925,6 @@ export function AdminDashboardContent() {
     });
   };
 
-  const moveSection = (idx: number, direction: 'up' | 'down') => {
-    if (!homepageSettings) return;
-    const list = homepageSettings.sections
-      .filter((section) => DYNAMIC_HOMEPAGE_SECTION_IDS.has(section.id))
-      .sort((a, b) => a.order - b.order);
-    const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
-
-    if (targetIdx < 0 || targetIdx >= list.length) return;
-
-    const temp = list[idx];
-    list[idx] = list[targetIdx];
-    list[targetIdx] = temp;
-
-    // re-assign sequential orders
-    const reordered: SectionConfig[] = list.map((item, i) => ({
-      ...item,
-      order: i + 1,
-    }));
-
-    setHomepageSettings({ ...homepageSettings, sections: reordered });
-  };
-
-  const toggleSection = (id: string) => {
-    if (!homepageSettings) return;
-    const updated = homepageSettings.sections.map((s) =>
-      s.id === id ? { ...s, enabled: !s.enabled } : s
-    );
-    setHomepageSettings({ ...homepageSettings, sections: updated });
-  };
-
   const addBeforeAfterItem = () => {
     setHomepageSettings((current) => {
       if (!current) return current;
@@ -983,14 +950,14 @@ export function AdminDashboardContent() {
   const updateBeforeAfterItem = (id: string, updates: Partial<BeforeAfterGalleryItem>) => {
     setHomepageSettings((current) => current
       ? {
-          ...current,
-          beforeAfter: {
-            ...current.beforeAfter,
-            items: (current.beforeAfter.items || []).map((item) =>
-              item.id === id ? { ...item, ...updates } : item
-            ),
-          },
-        }
+        ...current,
+        beforeAfter: {
+          ...current.beforeAfter,
+          items: (current.beforeAfter.items || []).map((item) =>
+            item.id === id ? { ...item, ...updates } : item
+          ),
+        },
+      }
       : current
     );
   };
@@ -998,14 +965,14 @@ export function AdminDashboardContent() {
   const removeBeforeAfterItem = (id: string) => {
     setHomepageSettings((current) => current
       ? {
-          ...current,
-          beforeAfter: {
-            ...current.beforeAfter,
-            items: (current.beforeAfter.items || [])
-              .filter((item) => item.id !== id)
-              .map((item, index) => ({ ...item, order: index + 1 })),
-          },
-        }
+        ...current,
+        beforeAfter: {
+          ...current.beforeAfter,
+          items: (current.beforeAfter.items || [])
+            .filter((item) => item.id !== id)
+            .map((item, index) => ({ ...item, order: index + 1 })),
+        },
+      }
       : current
     );
   };
@@ -2217,210 +2184,210 @@ export function AdminDashboardContent() {
           aria-label="Admin navigation"
           className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-2"
         >
-            <button
-              type="button"
-              onClick={() => setActiveTab('overview')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'overview'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>Overview</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'overview'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span>Overview</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('inquiries')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'inquiries'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <AlertCircle className="w-4 h-4" />
-              <span>Inquiries</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('inquiries')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'inquiries'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <AlertCircle className="w-4 h-4" />
+            <span>Inquiries</span>
+          </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('homepage');
+              setHomepageSubTab('stats');
+              if (!homepageSettings) fetchHomepage();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'homepage' && (homepageSubTab === 'stats' || homepageSubTab === 'finalCta')
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Home className="w-4 h-4" />
+            <span>Homepage</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('contact');
+              if (!contactSettings) fetchContactSettings();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'contact'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Building2 className="w-4 h-4 text-emerald-500" />
+            <span>Company Profile</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('about');
+              if (!aboutSettings) fetchAbout();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'about'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Users className="w-4 h-4" />
+            <span>About Us</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('team');
+              if (!aboutSettings) fetchAbout();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'team'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Users className="w-4 h-4" />
+            <span>Team Members</span>
+          </button>
+
+          {([
+            { id: 'services', label: 'Services & Pricing', icon: Layers },
+            { id: 'portfolio', label: 'Portfolio', icon: Briefcase },
+            { id: 'beforeAfter', label: 'Before & After', icon: ImageIcon },
+            { id: 'testimonials', label: 'Testimonials', icon: Star },
+          ] as const).map(({ id, label, icon: Icon }) => (
             <button
+              key={id}
               type="button"
               onClick={() => {
                 setActiveTab('homepage');
-                setHomepageSubTab('layout');
-                if (!homepageSettings) fetchHomepage();
+                setHomepageSubTab(id);
+                if (id === 'services') fetchServices();
+                if (id === 'portfolio') fetchProjects();
+                if (id === 'testimonials') fetchTestimonials();
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'homepage' && (homepageSubTab === 'layout' || homepageSubTab === 'stats' || homepageSubTab === 'finalCta')
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'homepage' && homepageSubTab === id
                 ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
                 }`}
             >
-              <Home className="w-4 h-4" />
-              <span>Homepage</span>
+              <Icon className="w-4 h-4" />
+              <span>{label}</span>
             </button>
+          ))}
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('contact');
-                if (!contactSettings) fetchContactSettings();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'contact'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Building2 className="w-4 h-4 text-emerald-500" />
-              <span>Company Profile</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('categories');
+              fetchCategories();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'categories'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Tags className="w-4 h-4" />
+            <span>Categories</span>
+            <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-white/20">{categories.length}</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('about');
-                if (!aboutSettings) fetchAbout();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'about'
-                  ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>About Us</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('brands');
+              fetchBrands();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'brands'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Building2 className="w-4 h-4 text-indigo-500" />
+            <span>Client Logos</span>
+            <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-white/20">
+              {brandsList.length}
+            </span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('team');
-                if (!aboutSettings) fetchAbout();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'team'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Team Members</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('gallery');
+              fetchMedia();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'gallery'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <ImageIcon className="w-4 h-4" />
+            <span>Image Library</span>
+          </button>
 
-            {([
-              { id: 'services', label: 'Services & Pricing', icon: Layers },
-              { id: 'portfolio', label: 'Portfolio', icon: Briefcase },
-              { id: 'beforeAfter', label: 'Before & After', icon: ImageIcon },
-              { id: 'testimonials', label: 'Testimonials', icon: Star },
-            ] as const).map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  setActiveTab('homepage');
-                  setHomepageSubTab(id);
-                  if (id === 'services') fetchServices();
-                  if (id === 'portfolio') fetchProjects();
-                  if (id === 'testimonials') fetchTestimonials();
-                }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'homepage' && homepageSubTab === id
-                  ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                  }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{label}</span>
-              </button>
-            ))}
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('process');
+              if (!homepageSettings) fetchHomepage();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'process'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Clock className="w-4 h-4" />
+            <span>Workflow</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('categories');
-                fetchCategories();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'categories'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Tags className="w-4 h-4" />
-              <span>Categories</span>
-              <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-white/20">{categories.length}</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('pricing');
+              fetchPricingPackages();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'pricing'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Pricing Packages</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('brands');
-                fetchBrands();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'brands'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Building2 className="w-4 h-4 text-indigo-500" />
-              <span>Client Logos</span>
-              <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-white/20">
-                {brandsList.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('gallery');
-                fetchMedia();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'gallery'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <ImageIcon className="w-4 h-4" />
-              <span>Image Library</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('process');
-                if (!homepageSettings) fetchHomepage();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'process'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Clock className="w-4 h-4" />
-              <span>Workflow</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('pricing');
-                fetchPricingPackages();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'pricing'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Pricing Packages</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('seo');
-                if (!seoSettings) fetchSeoSettings();
-              }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'seo'
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-            >
-              <Globe className="w-4 h-4" />
-              <span>SEO &amp; Sharing</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('seo');
+              if (!seoSettings) fetchSeoSettings();
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'seo'
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+              }`}
+          >
+            <Globe className="w-4 h-4" />
+            <span>SEO &amp; Sharing</span>
+          </button>
 
         </nav>
 
@@ -2435,7 +2402,6 @@ export function AdminDashboardContent() {
                   <h2 className="text-lg font-bold flex items-center gap-2">
                     <Home className="w-5 h-5 text-sky-600" />
                     <span>
-                      {homepageSubTab === 'layout' && 'Homepage Sections & Order'}
                       {homepageSubTab === 'stats' && 'Homepage Statistics'}
                       {homepageSubTab === 'finalCta' && 'Final CTA & Social Links'}
                       {homepageSubTab === 'beforeAfter' && 'Before & After'}
@@ -2445,13 +2411,11 @@ export function AdminDashboardContent() {
                     </span>
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {homepageSubTab === 'layout'
-                      ? 'Choose the order of homepage sections and whether they appear.'
-                      : 'Edit content shown in this homepage section.'}
+                    Edit content shown in this homepage section.
                   </p>
                 </div>
 
-                {(homepageSubTab === 'layout' || homepageSubTab === 'beforeAfter' || homepageSubTab === 'stats' || homepageSubTab === 'finalCta') && (
+                {(homepageSubTab === 'beforeAfter' || homepageSubTab === 'stats' || homepageSubTab === 'finalCta') && (
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -2472,7 +2436,6 @@ export function AdminDashboardContent() {
 
               <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 {([
-                  { id: 'layout', label: 'Sections & Order' },
                   { id: 'stats', label: 'Stats' },
                   { id: 'finalCta', label: 'Final CTA' },
                   { id: 'beforeAfter', label: 'Before & After' },
@@ -2507,84 +2470,6 @@ export function AdminDashboardContent() {
               </div>
             ) : (
               <div className="space-y-6">
-                {/* 1. LAYOUT & ORDER SUBTAB */}
-                {homepageSubTab === 'layout' && (
-                  <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                      <Sliders className="w-4 h-4 text-sky-600" />
-                      <span>Homepage Sections</span>
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Change the order or hide a section from the homepage.
-                    </p>
-
-                    <div className="space-y-2 pt-2">
-                      {homepageSettings.sections
-                        .filter((section) => DYNAMIC_HOMEPAGE_SECTION_IDS.has(section.id))
-                        .sort((a, b) => a.order - b.order)
-                        .map((s, idx) => (
-                          <div
-                            key={s.id}
-                            className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all ${s.enabled
-                              ? 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800'
-                              : 'bg-slate-100/50 dark:bg-slate-900/30 border-slate-200/50 dark:border-slate-800/40 opacity-50'
-                              }`}
-                          >
-                            <div className="flex items-center gap-3">
-                              <span className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xs font-black text-slate-600 dark:text-slate-400">
-                                {idx + 1}
-                              </span>
-                              <div>
-                                <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
-                                  {s.name}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-2">
-                              {/* Move buttons */}
-                              <button
-                                type="button"
-                                disabled={idx === 0}
-                                onClick={() => moveSection(idx, 'up')}
-                                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30"
-                                title="Move Up"
-                              >
-                                <ArrowUp className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                disabled={
-                                  idx ===
-                                  homepageSettings.sections.filter((section) =>
-                                    DYNAMIC_HOMEPAGE_SECTION_IDS.has(section.id)
-                                  ).length - 1
-                                }
-                                onClick={() => moveSection(idx, 'down')}
-                                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30"
-                                title="Move Down"
-                              >
-                                <ArrowDown className="w-3.5 h-3.5" />
-                              </button>
-
-                              {/* Toggle switch */}
-                              <button
-                                type="button"
-                                onClick={() => toggleSection(s.id)}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${s.enabled
-                                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
-                                  : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                                  }`}
-                              >
-                                {s.enabled ? 'Enabled' : 'Disabled'}
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                )}
-
                 {homepageSubTab === 'beforeAfter' && (
                   <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
                     <div className="flex items-start justify-between gap-4">
@@ -2995,7 +2880,7 @@ export function AdminDashboardContent() {
                         <div className="mt-4 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                           <div>
                             <p className="font-bold text-sky-900 dark:text-sky-200">
-                                Looking for the full company profile?
+                              Looking for the full company profile?
                             </p>
                             <p className="text-slate-500 dark:text-slate-400 text-[11px]">
                               Edit your company details, contact information and social links.
@@ -3072,7 +2957,7 @@ export function AdminDashboardContent() {
                 if (tab === 'testimonials') fetchTestimonials();
               } else if (tab === 'homepage') {
                 setActiveTab('homepage');
-                setHomepageSubTab('layout');
+                setHomepageSubTab('stats');
               } else {
                 if (tab === 'contact' && !contactSettings) fetchContactSettings();
                 if (tab === 'seo' && !seoSettings) fetchSeoSettings();
@@ -3691,13 +3576,13 @@ export function AdminDashboardContent() {
                           category.type === 'service' &&
                           (category.isActive ||
                             normalizeCategoryName(category.name) ===
-                              normalizeCategoryName(serviceForm.category))
+                            normalizeCategoryName(serviceForm.category))
                       )
                       .map((category) => (
-                      <option key={category.id} value={category.name} disabled={!category.isActive}>
-                        {category.name}{category.isActive ? '' : ' (Inactive)'}
-                      </option>
-                    ))}
+                        <option key={category.id} value={category.name} disabled={!category.isActive}>
+                          {category.name}{category.isActive ? '' : ' (Inactive)'}
+                        </option>
+                      ))}
                   </select>
                   {categories.every((category) => category.type !== 'service' || !category.isActive) && (
                     <p className="mt-1 text-[10px] text-amber-600">Add an active Services category in Category Management first.</p>
@@ -4076,10 +3961,10 @@ export function AdminDashboardContent() {
                     {categories
                       .filter((category) => category.type === 'portfolio' && (category.isActive || category.name === projectForm.category))
                       .map((category) => (
-                      <option key={category.id} value={category.name} disabled={!category.isActive}>
-                        {category.name}{category.isActive ? '' : ' (Inactive)'}
-                      </option>
-                    ))}
+                        <option key={category.id} value={category.name} disabled={!category.isActive}>
+                          {category.name}{category.isActive ? '' : ' (Inactive)'}
+                        </option>
+                      ))}
                   </select>
                   {categories.every((category) => category.type !== 'portfolio' || !category.isActive) && (
                     <p className="mt-1 text-[10px] text-amber-600">Add an active Portfolio category in Category Management first.</p>
