@@ -1,0 +1,7 @@
+---
+# cPanel Git Version Control deployment recipe
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/$USER/repositories/ikoniz-retouch/
+    - /bin/cp -R * $DEPLOYPATH
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt

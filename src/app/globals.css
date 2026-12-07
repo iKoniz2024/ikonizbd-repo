@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F5F7FA;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --border: #e2e8f0;
+    --primary: #207BFF;
+    --secondary: #4EA5FF;
+    --surface: #F5F7FA;
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #F5F7FA;
+    --card: #090d16;
+    --card-foreground: #F5F7FA;
+    --border: #1e293b;
+    --primary: #207BFF;
+    --secondary: #4EA5FF;
+    --surface: #090d16;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Titles & Headings: Outfit (Bold / ExtraBold for Hero & Section Titles, SemiBold for Subheadings & Card Titles) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* Body UI controls, navigation, forms, labels, and placeholders: DM Sans */
+button,
+input,
+select,
+textarea,
+label,
+nav,
+input::placeholder,
+textarea::placeholder {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Badges & Tags: Inter (12px, SemiBold, 0.05em letter spacing, Title Case) */
+.font-badge {
+  font-family: var(--font-badge), var(--font-body), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #207BFF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4EA5FF;
+}
+
+/* 3D helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+.translate-z-40 {
+  transform: translateZ(40px);
+}
+
+.translate-z-50 {
+  transform: translateZ(50px);
+}
+
+/* ==============================================================
+   MOTION + PATTERN SYSTEM
+   ============================================================== */
+:root {
+  --ease-premium: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes prismDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -14px, 0) rotate(3deg); }
+}
+
+@keyframes edgeSweep {
+  0% { transform: translateX(-120%) skewX(-12deg); }
+  55%, 100% { transform: translateX(220%) skewX(-12deg); }
+}
+
+@keyframes beaconOrbit {
+  0%, 100% { transform: scale(0.82); opacity: 0.35; }
+  45% { transform: scale(1.18); opacity: 0.9; }
+}
+
+@keyframes scrollSignal {
+  0% { transform: translateY(-10px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+@keyframes revealBreath {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 0.78; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.03); }
+}
+
+.animate-prism-drift { animation: prismDrift 9s var(--ease-premium) infinite; }
+.animate-edge-sweep { animation: edgeSweep 4.8s var(--ease-premium) infinite; }
+.animate-beacon-orbit { animation: beaconOrbit 3.2s var(--ease-premium) infinite; }
+.animate-scroll-signal { animation: scrollSignal 2.2s var(--ease-premium) infinite; }
+.animate-reveal-breath { animation: revealBreath 5.6s ease-in-out infinite; }
+
+/* Fresh CSS-made accents; no repeating legacy sketch textures. */
+.pattern-orbit {
+  background-image:
+    radial-gradient(circle at center, currentColor 0 1px, transparent 1.5px),
+    radial-gradient(circle at 30% 30%, transparent 0 27px, currentColor 28px 29px, transparent 30px);
+  background-size: 18px 18px, 58px 58px;
+  background-position: 0 0, 0 0;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 72%);
+}
+
+.pattern-lattice {
+  background-image:
+    linear-gradient(30deg, transparent 46%, currentColor 47% 48%, transparent 49%),
+    linear-gradient(150deg, transparent 46%, currentColor 47% 48%, transparent 49%);
+  background-size: 22px 38px;
+  mask-image: linear-gradient(to bottom, transparent 2%, black 30%, black 70%, transparent 98%);
+}
+
+.pattern-slits {
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 13px);
+  transform: skewY(-7deg);
+  mask-image: linear-gradient(90deg, transparent, black 25%, black 75%, transparent);
+}
+
+.pattern-radial {
+  background: repeating-conic-gradient(from 18deg, currentColor 0deg 1deg, transparent 1deg 15deg);
+  mask-image: radial-gradient(circle, black 0 3%, transparent 62%);
+}
+
+/* Smooth scroll containers for sliders */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* 5-Column Animated Gallery Vertical Marquee */
+@keyframes galleryScrollUp {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes galleryScrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.animate-gallery-up {
+  animation: galleryScrollUp 56s linear infinite;
+}
+
+.animate-gallery-down-fast {
+  animation: galleryScrollDown 38s linear infinite;
+}
+
+/* Client Partners Horizontal Marquee */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gallery-up,
+  .animate-gallery-down-fast,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
