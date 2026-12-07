@@ -75,6 +75,8 @@ export function HomeAnimatedGallery({
                           src={img.url}
                           alt={img.title || 'Studio showcase'}
                           fill
+                          loading={itemIdx < items.length ? 'eager' : undefined}
+                          priority={colIdx === 0 && itemIdx === 0}
                           sizes="(max-width: 640px) 34vw, 20vw"
                           unoptimized={img.url.startsWith('/api/media')}
                           className="object-cover"

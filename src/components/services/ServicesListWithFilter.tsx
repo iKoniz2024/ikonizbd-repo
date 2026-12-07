@@ -162,6 +162,8 @@ export function ServicesListWithFilter({
                   src={item.imageUrl}
                   alt={item.title}
                   fill
+                  priority={idx === 0}
+                  loading={idx < 4 ? 'eager' : undefined}
                   sizes="(max-width: 1280px) 33vw, 28vw"
                   unoptimized={isRemoteMedia(item.imageUrl) || item.imageUrl.startsWith('/api/media')}
                   className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${

@@ -83,6 +83,7 @@ function StickyTwoColumnShowcase({
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const textGroupRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   const circleOverlayRef = useRef<HTMLDivElement>(null);
 
@@ -143,10 +144,19 @@ function StickyTwoColumnShowcase({
       textGroupRef.current.style.transform = `translate3d(${shiftX}px, 0, 0)`;
     }
 
+    const rawReveal = Math.min(1, Math.max(0, (progress - 0.06) / 0.24));
+    const revealProgress = 1 - Math.pow(1 - rawReveal, 3);
+    const revealDistance = Math.max(140, textShiftX + 120);
+    const revealOffsetX = (1 - revealProgress) * revealDistance;
+
+    if (eyebrowRef.current) {
+      eyebrowRef.current.style.opacity = revealProgress.toFixed(3);
+      eyebrowRef.current.style.transform = `translate3d(${revealOffsetX}px, 0, 0)`;
+    }
+
     if (revealRef.current) {
-      const revealProgress = Math.min(1, Math.max(0, (progress - 0.06) / 0.22));
       revealRef.current.style.opacity = revealProgress.toFixed(3);
-      revealRef.current.style.transform = `translate3d(0, ${(1 - revealProgress) * 18}px, 0)`;
+      revealRef.current.style.transform = `translate3d(${revealOffsetX}px, 0, 0)`;
     }
 
     if (circleOverlayRef.current) {
@@ -348,7 +358,10 @@ function StickyTwoColumnShowcase({
               ref={textGroupRef}
               className="pointer-events-auto max-w-4xl rounded-2xl bg-white/85 p-5 text-center backdrop-blur-xs dark:bg-slate-950/85 lg:bg-transparent lg:p-0 lg:text-right lg:backdrop-blur-none will-change-transform"
             >
-              <p className="mb-3 text-xs font-extrabold tracking-[0.34em] text-[#207BFF] dark:text-[#4EA5FF] sm:text-sm">
+              <p
+                ref={eyebrowRef}
+                className="mb-3 text-xs font-extrabold tracking-[0.34em] text-[#207BFF] dark:text-[#4EA5FF] opacity-0 will-change-transform sm:text-sm"
+              >
                 Studio Archive · {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
               </p>
 

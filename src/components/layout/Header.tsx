@@ -97,6 +97,8 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
                   alt={`${companyName} logo`}
                   width={36}
                   height={36}
+                  priority
+                  loading="eager"
                   unoptimized={companyLogo.startsWith('data:') || companyLogo.endsWith('.svg')}
                   className="w-full h-full object-contain p-1"
                 />

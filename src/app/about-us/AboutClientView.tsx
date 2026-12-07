@@ -311,6 +311,8 @@ function HeroVisual({
               src={heroImage}
               alt={title}
               fill
+              priority
+              loading="eager"
               sizes="(max-width: 1024px) 100vw, 42vw"
               unoptimized={isRemoteMedia(heroImage)}
               className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"

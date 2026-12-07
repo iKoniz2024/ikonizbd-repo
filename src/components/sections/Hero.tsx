@@ -322,6 +322,7 @@ export function Hero({
                         alt={currentSlide.title}
                         fill
                         priority={safeIndex === 0}
+                        loading={safeIndex === 0 ? 'eager' : undefined}
                         sizes="(max-width: 1024px) 100vw, 42vw"
                         unoptimized={currentSlide.image.startsWith('/api/media')}
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
