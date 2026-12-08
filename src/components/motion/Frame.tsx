@@ -66,6 +66,7 @@ export function Frame({
           priority={priority}
           loading="eager"
           sizes={sizes}
+          unoptimized={src.startsWith('/api/media') || src.startsWith('data:')}
           className={`object-cover ${imgClassName}`}
         />
       </motion.div>

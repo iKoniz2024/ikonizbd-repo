@@ -218,6 +218,7 @@ export function FooterContent({
                         fill
                         loading="eager"
                         sizes="100px"
+                        unoptimized={imgSrc.startsWith('/api/media') || imgSrc.startsWith('http') || imgSrc.startsWith('data:')}
                         className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-[#207BFF]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

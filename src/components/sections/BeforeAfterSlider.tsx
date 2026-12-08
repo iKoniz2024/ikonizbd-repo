@@ -72,6 +72,7 @@ function BeforeAfterComparison({
           fill
           loading="eager"
           sizes="(max-width: 768px) 100vw, 33vw"
+          unoptimized={item.afterImage.startsWith('/api/media') || item.afterImage.startsWith('http')}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         <div
@@ -84,6 +85,7 @@ function BeforeAfterComparison({
             fill
             loading="eager"
             sizes="(max-width: 768px) 100vw, 33vw"
+            unoptimized={item.beforeImage.startsWith('/api/media') || item.beforeImage.startsWith('http')}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>
