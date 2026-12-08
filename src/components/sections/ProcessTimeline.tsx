@@ -18,6 +18,7 @@ import {
 import type { ProcessSettings, ProcessStep } from '@/lib/homepage';
 import { Magnet } from '@/components/motion/Magnet';
 import { Tilt } from '@/components/motion/Tilt';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 
 const FALLBACK_ICONS = [Upload, FileText, Wand2, ShieldCheck, Send];
 
@@ -149,9 +150,10 @@ export function ProcessTimeline({ process }: { process: ProcessSettings }) {
     <section
       ref={sectionRef}
       aria-label="Workflow steps"
-      className="bg-white py-20 dark:bg-slate-950 sm:py-24"
+      className="overflow-x-clip bg-white py-20 dark:bg-slate-950 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <ParallaxLayer yRange={[-100, 100]}>
         <header className="mx-auto max-w-3xl text-center">
           {process.badge && (
             <motion.p
@@ -185,8 +187,10 @@ export function ProcessTimeline({ process }: { process: ProcessSettings }) {
             </motion.p>
           )}
         </header>
+        </ParallaxLayer>
 
         {/* Stepper Track + Steps Grid */}
+        <ParallaxLayer yRange={[120, -120]}>
         <div className="relative mt-14">
           {/* Desktop Horizontal Progress Track Connecting Step Circles */}
           {steps.length > 1 && (
@@ -222,6 +226,7 @@ export function ProcessTimeline({ process }: { process: ProcessSettings }) {
             ))}
           </ol>
         </div>
+        </ParallaxLayer>
 
         {/* Optional CMS CTA Row */}
         {process.ctaText && (

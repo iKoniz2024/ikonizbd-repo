@@ -6,6 +6,7 @@ import { motion, useInView } from 'framer-motion';
 import { ChevronDown, ChevronUp, MoveHorizontal } from 'lucide-react';
 import { Tilt } from '@/components/motion/Tilt';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { BeforeAfterGalleryItem } from '@/lib/homepage';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -69,6 +70,7 @@ function BeforeAfterComparison({
           src={item.afterImage}
           alt={`${item.title} - ${item.afterLabel}`}
           fill
+          loading="eager"
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
@@ -80,6 +82,7 @@ function BeforeAfterComparison({
             src={item.beforeImage}
             alt={`${item.title} - ${item.beforeLabel}`}
             fill
+            loading="eager"
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
@@ -162,6 +165,7 @@ export function BeforeAfterSlider({
   return (
     <section className="overflow-x-clip bg-[#F5F7FA] py-20 dark:bg-slate-900">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <ParallaxLayer yRange={[-90, 90]}>
         <header className="mx-auto max-w-3xl text-center">
           <motion.p
             initial={{ opacity: 0, y: -14 }}
@@ -201,13 +205,17 @@ export function BeforeAfterSlider({
             className="mx-auto mt-5 h-0.5 w-16 origin-center rounded-full bg-gradient-to-r from-[#207BFF] to-[#4EA5FF]"
           />
         </header>
+        </ParallaxLayer>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {displayedItems.map((item, idx) => {
             const offset = CARD_DIRECTIONS[idx % CARD_DIRECTIONS.length];
             return (
-              <motion.div
+              <ParallaxLayer
                 key={item.id}
+                yRange={idx % 3 === 0 ? [130, -130] : idx % 3 === 1 ? [-130, 130] : [160, -160]}
+              >
+              <motion.div
                 initial={{ opacity: 0, x: offset.x, y: offset.y, scale: offset.scale }}
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: false, amount: 0.15 }}
@@ -217,6 +225,7 @@ export function BeforeAfterSlider({
                   <BeforeAfterComparison item={item} index={idx} />
                 </Tilt>
               </motion.div>
+              </ParallaxLayer>
             );
           })}
         </div>

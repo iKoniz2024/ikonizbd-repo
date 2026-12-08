@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Award, MessageCircle, Play, ShieldCheck } from 'lucide-react';
 import { Tilt } from '@/components/motion/Tilt';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { AboutSettings } from '@/lib/about';
 import type { ContactSettings } from '@/lib/contact';
 import type { PageGalleryImage } from '@/lib/page-galleries';
@@ -90,15 +91,22 @@ export function CompanyAboutIntro({
           className="relative mx-auto flex w-full max-w-[380px] items-center justify-center lg:col-span-5 lg:max-w-[400px]"
         >
           {/* Decorative Dot Grid Behind Top-Right Corner */}
-          <div
-            aria-hidden="true"
-            style={{
-              backgroundImage: 'radial-gradient(#207BFF 1.5px, transparent 1.5px)',
-              backgroundSize: '14px 14px',
-            }}
+          <ParallaxLayer
+            yRange={[-160, 160]}
+            xRange={[-85, 85]}
             className="pointer-events-none absolute -top-6 right-0 h-36 w-40 opacity-35 dark:opacity-20 sm:-top-8 sm:-right-5 sm:h-40 sm:w-44"
-          />
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                backgroundImage: 'radial-gradient(#207BFF 1.5px, transparent 1.5px)',
+                backgroundSize: '14px 14px',
+              }}
+              className="h-full w-full"
+            />
+          </ParallaxLayer>
 
+          <ParallaxLayer yRange={[130, -130]} xRange={[-55, 55]} scaleRange={[0.9, 1.08]} className="relative aspect-square w-full">
           <div className="relative aspect-square w-full">
             <Tilt maxTilt={7} scale={1.015} className="h-full w-full rounded-3xl">
               <div className="group relative h-full w-full overflow-hidden rounded-3xl bg-slate-100 shadow-[0_22px_55px_-15px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/5 dark:bg-slate-900 dark:ring-white/10">
@@ -107,6 +115,7 @@ export function CompanyAboutIntro({
                     src={imageUrl}
                     alt={imageAlt}
                     fill
+                    loading="eager"
                     sizes="(max-width: 1024px) 85vw, 380px"
                     unoptimized={imageUrl.startsWith('/api/media')}
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
@@ -192,10 +201,12 @@ export function CompanyAboutIntro({
               </div>
             </div>
           </div>
+          </ParallaxLayer>
         </motion.div>
 
         {/* Right Content Column */}
-        <div className="lg:col-span-7">
+        <ParallaxLayer yRange={[-115, 115]} xRange={[60, -60]} className="lg:col-span-7">
+        <div>
           {/* Highlighted Heading */}
           {headingText && (
             <motion.h2
@@ -296,6 +307,7 @@ export function CompanyAboutIntro({
             )}
           </motion.div>
         </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

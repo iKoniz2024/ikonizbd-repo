@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Tilt } from '@/components/motion/Tilt';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { HomepageSettings } from '@/lib/homepage';
 
 interface NumericToken {
@@ -101,14 +102,28 @@ export function StatsSection({ stats }: { stats: HomepageSettings['stats'] }) {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#0b1f3f] to-slate-950 py-16">
+      <ParallaxLayer
+        xRange={[-200, 200]}
+        yRange={[-120, 120]}
+        className="pointer-events-none absolute -inset-x-20 -top-24 -bottom-24 opacity-45"
+      >
+        <div
+          aria-hidden="true"
+          className="h-full w-full bg-[radial-gradient(circle_at_30%_50%,rgba(32,123,255,0.28),transparent_55%),radial-gradient(circle_at_75%_50%,rgba(78,165,255,0.22),transparent_50%)]"
+        />
+      </ParallaxLayer>
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-4 px-6 sm:gap-6 sm:px-10 lg:grid-cols-4 lg:px-12">
         {stats.map((stat, index) => (
-          <motion.div
+          <ParallaxLayer
             key={`${stat.value}-${stat.label}`}
+            yRange={index % 2 === 0 ? [100, -100] : [-100, 100]}
+          >
+          <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full"
           >
             <Tilt maxTilt={7} scale={1.02} className="h-full rounded-2xl">
               <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-6 text-center backdrop-blur-sm transition-all duration-500 hover:border-[#4EA5FF]/50 hover:bg-white/[0.1] hover:shadow-[0_18px_36px_-14px_rgba(32,123,255,0.35)]">
@@ -124,6 +139,7 @@ export function StatsSection({ stats }: { stats: HomepageSettings['stats'] }) {
               </div>
             </Tilt>
           </motion.div>
+          </ParallaxLayer>
         ))}
       </div>
     </section>

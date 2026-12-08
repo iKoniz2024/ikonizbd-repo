@@ -20,6 +20,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { InView } from '@/components/motion/InView';
 import { SplitText } from '@/components/motion/SplitText';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import { DynamicLucideIcon } from '@/components/ui/DynamicLucideIcon';
 import { SocialIcon } from '@/components/ui/SocialIcons';
 
@@ -121,7 +122,7 @@ function SectionHeading({
   title,
   subtitle,
   align = 'left',
-  index,
+  index: _index,
   invert = false,
 }: {
   badge?: string;
@@ -144,19 +145,6 @@ function SectionHeading({
           >
             {badge}
           </span>
-        )}
-        {index && (
-          <>
-            <span
-              className={`h-px w-10 ${invert ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-700'}`}
-            />
-            <span
-              className={`text-[10px] font-black tabular-nums tracking-[0.2em] ${invert ? 'text-white/35' : 'text-slate-400 dark:text-slate-500'
-                }`}
-            >
-              {index}
-            </span>
-          </>
         )}
       </div>
       <h2
@@ -432,7 +420,7 @@ function ValueStepCard({
           className={`flex w-11 shrink-0 items-center justify-center ${accent.bar}`}
         >
           <span className="-rotate-90 whitespace-nowrap text-[10px] font-black tracking-[0.22em] text-white">
-            Value {String(index + 1).padStart(2, '0')}
+            Value
           </span>
         </div>
 
@@ -610,6 +598,7 @@ function ValuesFlowSection({
       className="relative overflow-hidden bg-[#F5F7FA] px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-900/50"
     >
       <div className="mx-auto max-w-6xl">
+        <ParallaxLayer yRange={[-90, 90]}>
         <Reveal direction="up">
           <SectionHeading
             badge={settings.values.badge}
@@ -619,6 +608,7 @@ function ValuesFlowSection({
             index={indexLabel}
           />
         </Reveal>
+        </ParallaxLayer>
 
         <div
           ref={flowRef}
@@ -728,6 +718,7 @@ function TeamMemberCard({
               src={member.photo}
               alt={member.name}
               fill
+              loading="eager"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               unoptimized={isRemoteMedia(member.photo)}
               className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110"
@@ -995,10 +986,8 @@ function StoryChapterCard({
 
 function PinnedStorySection({
   settings,
-  indexLabel,
 }: {
   settings: AboutSettings;
-  indexLabel?: string;
 }) {
   const chapters = settings.story.content.filter((item) => item.trim().length > 0);
   const containerRef = useRef<HTMLElement>(null);
@@ -1054,11 +1043,6 @@ function PinnedStorySection({
           <div className="relative lg:col-span-5">
             {settings.story.badge && (
               <div className="flex items-center gap-3">
-                {indexLabel && (
-                  <span className="text-xs font-black tabular-nums tracking-[0.2em] text-slate-400 dark:text-slate-500">
-                    {indexLabel}
-                  </span>
-                )}
                 <span className="h-px w-8 bg-gradient-to-r from-[#207BFF] to-[#4EA5FF]" />
                 <span className="text-xs font-bold tracking-[0.22em] text-[#207BFF] dark:text-[#4EA5FF]">
                   {settings.story.badge}
@@ -1081,6 +1065,7 @@ function PinnedStorySection({
                     src={settings.story.image}
                     alt={settings.story.title}
                     fill
+                    loading="eager"
                     sizes="128px"
                     unoptimized={isRemoteMedia(settings.story.image)}
                     className="object-cover"
@@ -1132,11 +1117,6 @@ function PinnedStorySection({
         <div className="mx-auto max-w-3xl">
           {settings.story.badge && (
             <div className="flex items-center gap-3">
-              {indexLabel && (
-                <span className="text-xs font-black tabular-nums tracking-[0.2em] text-slate-400 dark:text-slate-500">
-                  {indexLabel}
-                </span>
-              )}
               <span className="h-px w-8 bg-gradient-to-r from-[#207BFF] to-[#4EA5FF]" />
               <span className="text-xs font-bold tracking-[0.22em] text-[#207BFF] dark:text-[#4EA5FF]">
                 {settings.story.badge}
@@ -1154,6 +1134,7 @@ function PinnedStorySection({
                 src={settings.story.image}
                 alt={settings.story.title}
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 unoptimized={isRemoteMedia(settings.story.image)}
                 className="object-cover"
@@ -1171,10 +1152,11 @@ function PinnedStorySection({
                 transition={{ duration: 0.6, delay: index * 0.1, ease: EASE }}
                 className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950"
               >
-                <span className="text-[11px] font-black tracking-[0.18em] text-[#207BFF] dark:text-[#4EA5FF]">
-                  {settings.story.badge ? `${settings.story.badge} · ` : ''}
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+                {settings.story.badge && (
+                  <span className="text-[11px] font-black tracking-[0.18em] text-[#207BFF] dark:text-[#4EA5FF]">
+                    {settings.story.badge}
+                  </span>
+                )}
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                   {paragraph}
                 </p>
@@ -1223,17 +1205,20 @@ export function AboutClientView({
         >
           <div className="relative mx-auto grid max-w-7xl items-stretch gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
             {/* Left Column: Clean Editorial Photo */}
+            <ParallaxLayer yRange={[130, -130]} xRange={[-50, 50]} scaleRange={[0.92, 1.08]} className="lg:col-span-5">
             <InView
               direction="left"
               delay={0.1}
               distance={36}
-              className="lg:col-span-5"
+              className="h-full"
             >
               <HeroVisual heroImage={heroImage} title={settings.hero.title} />
             </InView>
+            </ParallaxLayer>
 
             {/* Right Column: Editorial Copy + Bento Sub-Grid */}
-            <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+            <ParallaxLayer yRange={[-115, 115]} xRange={[50, -50]} className="lg:col-span-7">
+            <div className="flex h-full flex-col justify-between gap-8">
               <div>
                 {settings.hero.badge && (
                   <InView direction="right" delay={0.05} distance={24}>
@@ -1293,6 +1278,7 @@ export function AboutClientView({
                           src={settings.story.image}
                           alt={settings.story.title}
                           fill
+                          loading="eager"
                           sizes="(max-width: 640px) 100vw, 28vw"
                           unoptimized={isRemoteMedia(settings.story.image)}
                           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.05]"
@@ -1349,6 +1335,7 @@ export function AboutClientView({
                 </div>
               )}
             </div>
+            </ParallaxLayer>
           </div>
         </section>
       );
@@ -1359,7 +1346,6 @@ export function AboutClientView({
         <PinnedStorySection
           key={id}
           settings={settings}
-          indexLabel={sectionIndex('story')}
         />
       );
     }
@@ -1382,6 +1368,7 @@ export function AboutClientView({
           className="bg-[#F5F7FA] px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-900/60"
         >
           <div className="mx-auto max-w-7xl">
+            <ParallaxLayer yRange={[-90, 90]}>
             <Reveal direction="up">
               <SectionHeading
                 badge={settings.team.badge}
@@ -1391,11 +1378,17 @@ export function AboutClientView({
                 index={sectionIndex('team')}
               />
             </Reveal>
+            </ParallaxLayer>
             <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {settings.team.members
                 .filter((member) => member.name.trim())
                 .map((member, i) => (
-                  <TeamMemberCard key={member.id} member={member} index={i} />
+                  <ParallaxLayer
+                    key={member.id}
+                    yRange={i % 3 === 0 ? [115, -115] : i % 3 === 1 ? [-115, 115] : [145, -145]}
+                  >
+                    <TeamMemberCard member={member} index={i} />
+                  </ParallaxLayer>
                 ))}
             </div>
           </div>
@@ -1404,7 +1397,6 @@ export function AboutClientView({
     }
 
     if (id === 'locations') {
-      const locIndex = sectionIndex('locations');
       const officeGridCols =
         profileLocations.length === 1
           ? 'max-w-2xl mx-auto'
@@ -1419,15 +1411,11 @@ export function AboutClientView({
           className="relative overflow-hidden bg-white px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-950"
         >
           <div className="relative mx-auto max-w-7xl">
+            <ParallaxLayer yRange={[-90, 90]}>
             <div className="mx-auto max-w-2xl text-center">
               {settings.locations.badge && (
                 <InView direction="up" delay={0.05} distance={18}>
                   <div className="inline-flex items-center gap-3">
-                    {locIndex && (
-                      <span className="text-xs font-black tabular-nums tracking-[0.2em] text-slate-400 dark:text-slate-500">
-                        {locIndex}
-                      </span>
-                    )}
                     <span className="h-px w-8 bg-gradient-to-r from-[#207BFF] to-[#4EA5FF]" />
                     <span className="text-xs font-bold tracking-[0.22em] text-[#207BFF] dark:text-[#4EA5FF]">
                       {settings.locations.badge}
@@ -1448,12 +1436,17 @@ export function AboutClientView({
                 </InView>
               )}
             </div>
+            </ParallaxLayer>
 
             {profileLocations.length > 0 && (
               <div className={`mt-12 grid gap-6 ${officeGridCols}`}>
                 {profileLocations.map((office, i) => (
-                  <motion.article
+                  <ParallaxLayer
                     key={office.id}
+                    yRange={i % 2 === 0 ? [110, -110] : [-110, 110]}
+                    className="h-full"
+                  >
+                  <motion.article
                     initial={{ opacity: 0, y: 24, x: i % 2 === 0 ? -16 : 16 }}
                     whileInView={{ opacity: 1, y: 0, x: 0 }}
                     viewport={VIEWPORT}
@@ -1475,9 +1468,6 @@ export function AboutClientView({
                             {office.title}
                           </h3>
                         </div>
-                        <span className="text-xs font-black tabular-nums tracking-[0.2em] text-slate-300 dark:text-slate-700">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
                       </div>
 
                       <p className="mt-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -1515,6 +1505,7 @@ export function AboutClientView({
                       )}
                     </div>
                   </motion.article>
+                  </ParallaxLayer>
                 ))}
               </div>
             )}

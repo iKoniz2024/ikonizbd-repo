@@ -26,7 +26,6 @@ const dmSans = DM_Sans({
 
 const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
   display: 'swap',
   variable: '--font-heading',
   fallback: ['var(--font-body)', 'system-ui', 'sans-serif'],
@@ -34,7 +33,6 @@ const outfit = Outfit({
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
   display: 'swap',
   variable: '--font-badge',
   fallback: ['var(--font-body)', 'system-ui', 'sans-serif'],
@@ -112,6 +110,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${outfit.variable} ${inter.variable}`}
       suppressHydrationWarning
     >

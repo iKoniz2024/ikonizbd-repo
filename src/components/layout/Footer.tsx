@@ -87,6 +87,7 @@ export function FooterContent({
                       alt={`${settings.companyName} logo`}
                       width={40}
                       height={40}
+                      loading="eager"
                       unoptimized={settings.companyLogo.startsWith('data:') || settings.companyLogo.endsWith('.svg')}
                       className="w-full h-full object-contain p-1"
                     />
@@ -215,6 +216,7 @@ export function FooterContent({
                         src={imgSrc}
                         alt={`Ikoniz Gallery photo ${idx + 1}`}
                         fill
+                        loading="eager"
                         sizes="100px"
                         className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
                       />

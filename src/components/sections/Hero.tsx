@@ -293,6 +293,7 @@ export function Hero({
                       src={nextSlide.image}
                       alt=""
                       fill
+                      loading="eager"
                       sizes="(max-width: 1024px) 90vw, 40vw"
                       unoptimized={nextSlide.image.startsWith('/api/media')}
                       className="object-cover opacity-35 blur-[1px]"

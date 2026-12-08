@@ -5,6 +5,7 @@ import { ArrowLeft, Clock, ShieldCheck, RefreshCw, CheckCircle2 } from 'lucide-r
 import { generatePageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/motion/Reveal';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import { TermsBlueprintAccent } from '@/components/decorations/PageAccentSketches';
 
 export const revalidate = 86400;
@@ -35,12 +36,24 @@ export default function TermsOfServicePage() {
       {/* Main Content Area */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
         {/* Strategic Technical Blueprint Dimension Accent */}
-        <TermsBlueprintAccent className="absolute -top-2 right-0 w-52 h-36 hidden sm:block opacity-80" />
+        <ParallaxLayer
+          yRange={[-170, 170]}
+          xRange={[75, -75]}
+          className="absolute -top-2 right-0 w-52 h-36 hidden sm:block opacity-80 pointer-events-none"
+        >
+          <TermsBlueprintAccent className="w-full h-full" />
+        </ParallaxLayer>
         {/* Small grid pattern chip — decorative accent only */}
-        <div
-          aria-hidden="true"
-          className="absolute top-28 -left-2 w-24 h-24 text-[#207BFF]/20 pattern-lattice pointer-events-none hidden sm:block"
-        />
+        <ParallaxLayer
+          yRange={[140, -140]}
+          xRange={[-55, 55]}
+          className="absolute top-28 -left-2 w-24 h-24 hidden sm:block pointer-events-none"
+        >
+          <div
+            aria-hidden="true"
+            className="w-full h-full text-[#207BFF]/20 pattern-lattice"
+          />
+        </ParallaxLayer>
         <Reveal direction="down" duration={600}>
           <div className="mb-8 flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-slate-200">
             <Link
@@ -57,6 +70,7 @@ export default function TermsOfServicePage() {
         </Reveal>
 
         {/* 4 Commercial Highlights Cards */}
+        <ParallaxLayer yRange={[95, -95]}>
         <Reveal direction="zoom" duration={700}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
             <div className="p-5 rounded-2xl bg-[#F5F7FA] border border-slate-200 shadow-sm space-y-2 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lg hover:border-[#4EA5FF] group">
@@ -100,6 +114,7 @@ export default function TermsOfServicePage() {
             </div>
           </div>
         </Reveal>
+        </ParallaxLayer>
 
         {/* Structured Sections with Reveal */}
         <div className="space-y-8 text-sm text-slate-600 leading-relaxed">

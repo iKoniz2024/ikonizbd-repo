@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 
 interface DepthProps {
   children: React.ReactNode;
@@ -21,24 +27,37 @@ export function Depth({
   direction = 'up',
 }: DepthProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 165,
+    damping: 26,
+    mass: 0.25,
+  });
+
+  const travel = prefersReducedMotion ? 0 : offset;
+
   const y = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
-    direction === 'up' ? [offset, -offset] : [-offset, offset]
+    direction === 'up' ? [travel, -travel] : [-travel, travel]
   );
-  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
+  const scale = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1.18, 1]
+  );
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
         style={{ y, scale }}
-        className="w-full h-full will-change-transform"
+        className="w-full h-full will-change-transform transform-gpu"
       >
         {children}
       </motion.div>

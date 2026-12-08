@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { InView } from '@/components/motion/InView';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import { Tilt } from '@/components/motion/Tilt';
 import { ExpandableCardGrid } from '@/components/ui/ExpandableCardGrid';
 import { ServicesListWithFilter } from '@/components/services/ServicesListWithFilter';
@@ -43,6 +44,7 @@ export default async function ServicesPage() {
       {packages.length > 0 && (
         <section id="pricing" className="overflow-x-clip bg-[#F5F7FA] py-20 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
           <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+            <ParallaxLayer yRange={[-90, 90]}>
             <header className="mx-auto mb-10 max-w-2xl text-center">
               <InView direction="down" distance={16} duration={0.5}>
                 <p className="text-xs font-bold tracking-[0.2em] text-[#207BFF] dark:text-[#4EA5FF]">Packages</p>
@@ -58,17 +60,22 @@ export default async function ServicesPage() {
                 </p>
               </InView>
             </header>
+            </ParallaxLayer>
 
             <ExpandableCardGrid
               className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
               items={packages.map((pkg, idx) => (
-                <InView
+                <ParallaxLayer
                   key={pkg._id}
+                  yRange={idx % 3 === 0 ? [115, -115] : idx % 3 === 1 ? [-115, 115] : [145, -145]}
+                  className="flex"
+                >
+                <InView
                   direction={(['left', 'up', 'right'] as const)[idx % 3]}
                   delay={(idx % 3) * 0.08}
                   distance={24}
                   duration={0.6}
-                  className="flex"
+                  className="flex w-full"
                 >
                   <Tilt maxTilt={5} scale={1.015} className="flex w-full rounded-3xl">
                     <article
@@ -139,6 +146,7 @@ export default async function ServicesPage() {
                     </article>
                   </Tilt>
                 </InView>
+                </ParallaxLayer>
               ))}
             />
           </div>
@@ -147,6 +155,7 @@ export default async function ServicesPage() {
 
       <section id={packages.length === 0 ? 'pricing' : 'service-rates'} className="overflow-x-clip bg-white py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <ParallaxLayer yRange={[-45, 45]}>
           <header className="mx-auto mb-10 max-w-2xl text-center">
             <InView direction="down" distance={16} duration={0.5}>
               <p className="text-xs font-bold tracking-[0.2em] text-[#207BFF] dark:text-[#4EA5FF]">Our rates</p>
@@ -162,6 +171,7 @@ export default async function ServicesPage() {
               </p>
             </InView>
           </header>
+          </ParallaxLayer>
 
           {services.length === 0 ? (
             <InView direction="zoom" distance={20} duration={0.55}>
@@ -182,13 +192,17 @@ export default async function ServicesPage() {
             <ExpandableCardGrid
               className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
               items={services.map((service, idx) => (
-                <InView
+                <ParallaxLayer
                   key={service._id}
+                  yRange={idx % 3 === 0 ? [115, -115] : idx % 3 === 1 ? [-115, 115] : [145, -145]}
+                  className="flex"
+                >
+                <InView
                   direction={(['left', 'up', 'right'] as const)[idx % 3]}
                   delay={(idx % 3) * 0.08}
                   distance={24}
                   duration={0.6}
-                  className="flex"
+                  className="flex w-full"
                 >
                   <Tilt maxTilt={5} scale={1.015} className="flex w-full rounded-3xl">
                     <article
@@ -241,6 +255,7 @@ export default async function ServicesPage() {
                     </article>
                   </Tilt>
                 </InView>
+                </ParallaxLayer>
               ))}
             />
           )}

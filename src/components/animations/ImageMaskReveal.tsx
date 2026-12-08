@@ -77,6 +77,7 @@ export function ImageMaskReveal({
         alt={alt}
         fill
         priority={priority}
+        loading="eager"
         sizes={sizes}
         unoptimized={isUnoptimized}
         className={`object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${

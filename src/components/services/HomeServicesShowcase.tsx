@@ -85,6 +85,7 @@ function ServiceImageCard({
         src={slide.url}
         alt={slide.title}
         fill
+        loading="eager"
         sizes={sizes}
         unoptimized={slide.url.startsWith('/api/media') || slide.url.startsWith('http')}
         className="object-cover scale-100 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.12]"

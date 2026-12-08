@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import type { PageGalleryImage } from '@/lib/page-galleries';
 import { HomeGalleryOverlay } from '@/components/sections/HomeGalleryOverlay';
+import { HomeGalleryParallax } from '@/components/sections/HomeGalleryParallax';
 
 function buildColumnImages(images: PageGalleryImage[], colIndex: number, minItems = 4): PageGalleryImage[] {
   if (images.length === 0) return [];
@@ -44,12 +45,8 @@ export function HomeAnimatedGallery({
   }));
 
   return (
-    <section
-      aria-label="Animated studio image gallery"
-      className="relative w-full overflow-hidden bg-neutral-950 border-y border-neutral-200/70 dark:border-neutral-800/70"
-    >
-      <div className="relative flex h-[520px] sm:h-[600px] lg:h-[88vh] lg:min-h-[620px] w-full items-center justify-center overflow-hidden">
-        {/* 5-Column Masonry Tracks */}
+    <HomeGalleryParallax
+      background={
         <div className="absolute inset-0 grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4 px-2.5 sm:px-4">
           {columns.map(({ colIdx, direction, items }) => {
             const visibilityClass = colIdx >= 3 ? 'hidden sm:block' : 'block';
@@ -89,16 +86,8 @@ export function HomeAnimatedGallery({
             );
           })}
         </div>
-
-        {/* Neutral Contrast Scrim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-black/35"
-        />
-
-        {/* Clean Directional Animated Text Slider */}
-        <HomeGalleryOverlay />
-      </div>
-    </section>
+      }
+      overlay={<HomeGalleryOverlay />}
+    />
   );
 }

@@ -321,6 +321,7 @@ function StickyTwoColumnShowcase({
                       src={card.url}
                       alt={card.title}
                       fill
+                      loading="eager"
                       sizes="(max-width: 768px) 48vw, 33vw"
                       unoptimized={card.url.startsWith('/api/media')}
                       className="object-cover"
@@ -342,6 +343,7 @@ function StickyTwoColumnShowcase({
                       src={card.url}
                       alt={card.title}
                       fill
+                      loading="eager"
                       sizes="(max-width: 768px) 48vw, 33vw"
                       unoptimized={card.url.startsWith('/api/media')}
                       className="object-cover"
@@ -450,6 +452,7 @@ function StickyTwoColumnShowcase({
                 src={revealImageUrl}
                 alt={revealImageAlt}
                 fill
+                loading="eager"
                 sizes="50vw"
                 unoptimized={revealImageUrl.startsWith('/api/media')}
                 className="object-cover"
@@ -548,17 +551,17 @@ export function SelectedProjectGallery({
                 {project.beforeImage && project.afterImage ? (
                   <div className="grid grid-cols-2 gap-0.5 bg-slate-100 dark:bg-slate-900">
                     <figure className="relative aspect-[4/3]">
-                      <Image src={project.beforeImage} alt={`${project.title} before`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                      <Image src={project.beforeImage} alt={`${project.title} before`} fill loading="eager" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                       <figcaption className="absolute bottom-2 left-2 rounded-full bg-slate-950/75 px-2 py-1 text-[9px] font-bold text-white">Before</figcaption>
                     </figure>
                     <figure className="relative aspect-[4/3]">
-                      <Image src={project.afterImage} alt={`${project.title} after`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                      <Image src={project.afterImage} alt={`${project.title} after`} fill loading="eager" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                       <figcaption className="absolute bottom-2 left-2 rounded-full bg-slate-950/75 px-2 py-1 text-[9px] font-bold text-white">After</figcaption>
                     </figure>
                   </div>
                 ) : (additionalImages[0] || project.afterImage || project.beforeImage) ? (
                   <div className="relative aspect-[16/9]">
-                    <Image src={additionalImages[0] || project.afterImage || project.beforeImage} alt={project.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                    <Image src={additionalImages[0] || project.afterImage || project.beforeImage} alt={project.title} fill loading="eager" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                   </div>
                 ) : null}
                 <div className="p-6">
@@ -569,7 +572,7 @@ export function SelectedProjectGallery({
                     <div className="mt-4 flex gap-2 overflow-x-auto">
                       {additionalImages.map((image, index) => (
                         <div key={`${project._id}-${image}-${index}`} className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg">
-                          <Image src={image} alt={`${project.title} gallery image ${index + 1}`} fill sizes="80px" className="object-cover" />
+                          <Image src={image} alt={`${project.title} gallery image ${index + 1}`} fill loading="eager" sizes="80px" className="object-cover" />
                         </div>
                       ))}
                     </div>

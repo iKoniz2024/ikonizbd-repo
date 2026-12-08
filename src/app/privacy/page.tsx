@@ -5,6 +5,7 @@ import { ShieldCheck, ArrowLeft, Lock, FileText, Server, CheckCircle2 } from 'lu
 import { generatePageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/motion/Reveal';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import { PrivacyVaultCirclesAccent } from '@/components/decorations/PageAccentSketches';
 
 export const revalidate = 86400;
@@ -28,7 +29,13 @@ export default function PrivacyPolicyPage() {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
-        <PrivacyVaultCirclesAccent className="absolute top-4 right-4 w-48 h-36 hidden sm:block opacity-80" />
+        <ParallaxLayer
+          yRange={[-170, 170]}
+          xRange={[75, -75]}
+          className="absolute top-4 right-4 w-48 h-36 hidden sm:block opacity-80 pointer-events-none"
+        >
+          <PrivacyVaultCirclesAccent className="w-full h-full" />
+        </ParallaxLayer>
 
         <Reveal direction="down" duration={600}>
           <div className="mb-8 flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-slate-200">
@@ -45,6 +52,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </Reveal>
 
+        <ParallaxLayer yRange={[95, -95]}>
         <Reveal direction="zoom" duration={700}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
             <div className="p-5 rounded-2xl bg-[#F5F7FA] border border-slate-200 shadow-sm space-y-2">
@@ -88,6 +96,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
         </Reveal>
+        </ParallaxLayer>
 
         <Reveal direction="up" duration={800}>
           <div className="space-y-10 text-slate-700 leading-relaxed text-sm sm:text-base">

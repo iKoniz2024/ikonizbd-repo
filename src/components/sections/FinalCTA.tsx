@@ -31,6 +31,12 @@ export function FinalCTA({
   // At progress = 0: y = 0% (top aligns with content).
   // At progress = 1: y = -31.03% (-0.45 / 1.45), moving the lower part upward until its bottom aligns with content.
   const bgY = useTransform(smoothProgress, [0, 1], ['0%', '-31.03%']);
+  const bgScale = useTransform(smoothProgress, [0, 1], [1.22, 0.85]);
+  const bgOpacity = useTransform(smoothProgress, [0, 0.75, 1], [0.5, 0.5, 0.2]);
+  const contentY = useTransform(smoothProgress, [0, 1], [130, -160]);
+  const contentZ = useTransform(smoothProgress, [0, 0.65, 1], [0, 0, -280]);
+  const contentScale = useTransform(smoothProgress, [0, 0.65, 1], [1, 1, 0.76]);
+  const contentOpacity = useTransform(smoothProgress, [0, 0.7, 1], [1, 1, 0.18]);
 
   return (
     <section
@@ -39,18 +45,22 @@ export function FinalCTA({
       className="relative h-[180vh] sm:h-[200vh] bg-slate-950"
     >
       {/* Sticky Content Stage: stays fixed below the Navbar while background glides upward */}
-      <div className="sticky top-[74px] flex h-[calc(100vh-74px)] min-h-[460px] w-full items-center justify-center overflow-hidden bg-slate-950 text-white">
+      <div
+        style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
+        className="sticky top-[74px] flex h-[calc(100vh-74px)] min-h-[460px] w-full items-center justify-center overflow-hidden bg-slate-950 text-white"
+      >
         {/* Parallax Background Moving Upward Smoothly Behind Fixed Content */}
         {bgImage && (
           <motion.div
             aria-hidden="true"
-            style={{ y: bgY }}
-            className="pointer-events-none absolute top-0 left-0 right-0 h-[145%] will-change-transform"
+            style={{ y: bgY, scale: bgScale, opacity: bgOpacity }}
+            className="pointer-events-none absolute top-0 left-0 right-0 h-[145%] will-change-transform transform-gpu"
           >
             <Image
               src={bgImage}
               alt=""
               fill
+              loading="eager"
               sizes="100vw"
               unoptimized={bgImage.startsWith('/api/media')}
               className="object-cover opacity-50"
@@ -65,7 +75,10 @@ export function FinalCTA({
         />
 
         {/* Fixed Foreground CTA Content */}
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10">
+        <motion.div
+          style={{ y: contentY, z: contentZ, scale: contentScale, opacity: contentOpacity }}
+          className="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10 will-change-transform transform-gpu"
+        >
           <motion.h2
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -114,7 +127,7 @@ export function FinalCTA({
               </Magnet>
             )}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

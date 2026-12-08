@@ -6,6 +6,7 @@ import {
   AnimatePresence,
   motion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'framer-motion';
 import { ArrowUpRight, Clock, Layers, X } from 'lucide-react';
@@ -146,9 +147,15 @@ export function PortfolioClientView({
     offset: ['start end', 'end start'],
   });
 
-  // Subtle column parallax for editorial depth on desktop
-  const middleColY = useTransform(scrollYProgress, [0, 1], [18, -36]);
-  const rightColY = useTransform(scrollYProgress, [0, 1], [-10, 22]);
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 165,
+    damping: 26,
+    mass: 0.25,
+  });
+
+  // Strong column parallax for editorial depth on desktop
+  const middleColY = useTransform(smoothScroll, [0, 1], [180, -180]);
+  const rightColY = useTransform(smoothScroll, [0, 1], [-160, 160]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeProject, setActiveProject] = useState<SerializedProject | null>(null);
@@ -368,6 +375,7 @@ export function PortfolioClientView({
                     src={modalImage}
                     alt={activeProject.title}
                     fill
+                    loading="eager"
                     sizes="(max-width: 768px) 100vw, 55vw"
                     unoptimized={isRemoteMedia(modalImage) || modalImage.startsWith('/api/media')}
                     className="object-cover"

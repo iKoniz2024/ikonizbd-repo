@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Eye, X } from 'lucide-react';
 import { Tilt } from '@/components/motion/Tilt';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { SerializedClientBrand } from '@/lib/brands';
 
 function buildMarqueeHalfTrack(items: SerializedClientBrand[], minItems = 10): SerializedClientBrand[] {
@@ -39,6 +40,7 @@ function BrandSquareCard({
               src={brand.logoUrl}
               alt={brand.name}
               fill
+              loading="eager"
               sizes="176px"
               unoptimized={brand.logoUrl.startsWith('/api/media')}
               className="object-contain"
@@ -88,6 +90,7 @@ function BrandElevatedCard({
             src={brand.logoUrl}
             alt={brand.name}
             fill
+            loading="eager"
             sizes="224px"
             unoptimized={brand.logoUrl.startsWith('/api/media') || brand.logoUrl.startsWith('http')}
             className="object-contain"
@@ -144,6 +147,7 @@ export function ClientLogos({
           aria-label="Client partners"
           className="relative overflow-hidden bg-[#F5F7FA] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 dark:bg-slate-950"
         >
+          <ParallaxLayer yRange={[-75, 75]}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -162,6 +166,7 @@ export function ClientLogos({
             />
 
             {/* Row 1: Smooth Left Marquee */}
+            <ParallaxLayer xRange={[-140, 140]}>
             <div className="overflow-hidden py-1">
               <div className="flex w-max items-center gap-4 sm:gap-5 animate-marquee-left hover:[animation-play-state:paused]">
                 {rowLoop.map((brand, idx) => (
@@ -173,8 +178,10 @@ export function ClientLogos({
                 ))}
               </div>
             </div>
+            </ParallaxLayer>
 
             {/* Row 2: Smooth Right Marquee (Staggered) */}
+            <ParallaxLayer xRange={[140, -140]}>
             <div className="overflow-hidden py-1">
               <div className="flex w-max items-center gap-4 sm:gap-5 animate-marquee-right hover:[animation-play-state:paused]">
                 {rowTwoLoop.map((brand, idx) => (
@@ -186,7 +193,9 @@ export function ClientLogos({
                 ))}
               </div>
             </div>
+            </ParallaxLayer>
           </motion.div>
+          </ParallaxLayer>
         </section>
       ) : (
         <section
@@ -264,6 +273,7 @@ export function ClientLogos({
                       src={selectedBrand.logoUrl}
                       alt={selectedBrand.name}
                       fill
+                      loading="eager"
                       sizes="64px"
                       unoptimized={selectedBrand.logoUrl.startsWith('/api/media')}
                       className="object-contain"

@@ -64,6 +64,7 @@ export function Frame({
           alt={alt}
           fill
           priority={priority}
+          loading="eager"
           sizes={sizes}
           className={`object-cover ${imgClassName}`}
         />

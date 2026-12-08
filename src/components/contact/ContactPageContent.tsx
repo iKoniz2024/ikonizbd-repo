@@ -23,6 +23,7 @@ import { SocialIcon } from '@/components/ui/SocialIcons';
 import { SplitText } from '@/components/motion/SplitText';
 import { InView } from '@/components/motion/InView';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { ContactSettings } from '@/lib/contact';
 import type { PageGalleryImage } from '@/lib/page-galleries';
 
@@ -237,7 +238,8 @@ export function ContactPageContent({
           {/* Top 2-Column Layout */}
           <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Heading, Highlights & Socials Bar */}
-            <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+            <ParallaxLayer yRange={[-115, 115]} xRange={[-45, 45]} className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between gap-8">
               <div>
                 {settings.pageBadge && (
                   <InView direction="left" delay={0.04} distance={18}>
@@ -319,14 +321,15 @@ export function ContactPageContent({
                 </motion.div>
               )}
             </div>
+            </ParallaxLayer>
 
             {/* Right Column: Clean Form Card */}
+            <ParallaxLayer yRange={[115, -115]} xRange={[45, -45]} className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-              className="lg:col-span-7"
             >
               <div className="h-full rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.16)] ring-1 ring-slate-200/70 backdrop-blur-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900/90 dark:ring-slate-800">
                 <AnimatePresence mode="wait">
@@ -561,6 +564,7 @@ export function ContactPageContent({
                 </AnimatePresence>
               </div>
             </motion.div>
+            </ParallaxLayer>
           </div>
 
           {/* Bottom 3-Card Row: Email Us | Call Us | Our Location */}
@@ -568,6 +572,7 @@ export function ContactPageContent({
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {/* Card 1: Email Us */}
             {hasEmails && (
+            <ParallaxLayer yRange={[110, -110]} className="h-full">
             <motion.article
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -601,10 +606,12 @@ export function ContactPageContent({
                 )}
               </div>
             </motion.article>
+            </ParallaxLayer>
             )}
 
             {/* Card 2: Call Us */}
             {hasPhones && (
+            <ParallaxLayer yRange={[-110, 110]} className="h-full">
             <motion.article
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -650,16 +657,18 @@ export function ContactPageContent({
                 )}
               </div>
             </motion.article>
+            </ParallaxLayer>
             )}
 
             {/* Card 3: Our Location */}
             {hasLocations && (
+            <ParallaxLayer yRange={[140, -140]} className="h-full sm:col-span-2 lg:col-span-1">
             <motion.article
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.6, delay: 0.24, ease: EASE }}
-              className="group rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] sm:col-span-2 lg:col-span-1 dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
+              className="group h-full rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
             >
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#207BFF] dark:bg-[#4EA5FF] dark:text-slate-950">
                 <MapPin className="h-4 w-4" />
@@ -689,6 +698,7 @@ export function ContactPageContent({
                 ))}
               </div>
             </motion.article>
+            </ParallaxLayer>
             )}
           </div>
           )}

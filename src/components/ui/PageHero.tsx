@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { SplitText } from '@/components/motion/SplitText';
 import { Depth } from '@/components/motion/Depth';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 
 interface PageHeroProps {
   badge?: string;
@@ -56,7 +57,7 @@ export function PageHero({
     <div className="relative w-full min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] pt-24 sm:pt-28 pb-24 sm:pb-32 overflow-hidden flex items-center justify-center select-none">
       {/* Scroll-linked parallax background (single frame or crossfade slider) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <Depth offset={70} className="w-full h-[120%] -top-[10%] absolute">
+        <Depth offset={200} className="w-full h-[145%] -top-[22.5%] absolute">
           <motion.div
             className="relative w-full h-full"
             initial={{ opacity: 0, scale: 1.06 }}
@@ -92,12 +93,17 @@ export function PageHero({
 
       {/* Per-page motif accent */}
       {accent && (
-        <div className="absolute top-20 right-4 sm:right-8 w-32 sm:w-44 opacity-[0.35] pointer-events-none hidden sm:block">
+        <ParallaxLayer
+          yRange={[-160, 160]}
+          xRange={[90, -90]}
+          className="absolute top-20 right-4 sm:right-8 w-32 sm:w-44 opacity-[0.35] pointer-events-none hidden sm:block"
+        >
           {accent}
-        </div>
+        </ParallaxLayer>
       )}
 
       {/* Hero content */}
+      <ParallaxLayer yRange={[-110, 120]} className="relative z-10 w-full">
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 text-center flex flex-col items-center justify-center w-full">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <motion.div
@@ -216,6 +222,7 @@ export function PageHero({
           </motion.div>
         )}
       </div>
+      </ParallaxLayer>
 
       {/* Scroll cue — orbit marker on a vertical track */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-2 pointer-events-none">

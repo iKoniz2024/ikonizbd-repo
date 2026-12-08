@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { Magnet } from '@/components/motion/Magnet';
+import { ParallaxLayer } from '@/components/motion/Parallax';
 import type { SerializedService } from '@/lib/cms';
 import type { PageGalleryImage } from '@/lib/page-galleries';
 
@@ -83,6 +84,7 @@ export function ServicesListWithFilter({
       className="relative overflow-hidden bg-[#F5F7FA] pt-16 pb-4 sm:pt-20 lg:pt-24 dark:bg-slate-950"
     >
       {showSectionIntro && (
+        <ParallaxLayer yRange={[-95, 95]}>
         <div className="mx-auto mb-10 max-w-3xl px-4 text-center sm:px-6 lg:mb-12 lg:px-8">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -123,16 +125,18 @@ export function ServicesListWithFilter({
             className="mx-auto mt-5 h-0.5 w-16 origin-center rounded-full bg-gradient-to-r from-[#207BFF] to-[#4EA5FF]"
           />
         </div>
+        </ParallaxLayer>
       )}
 
       {/* Desktop Expandable Horizontal Image Cards */}
+      <ParallaxLayer yRange={[120, -120]} className="hidden lg:block">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={VIEWPORT}
         transition={{ duration: 0.75, ease: EASE }}
         onMouseLeave={() => setHoveredIndex(null)}
-        className="hidden h-[460px] w-full overflow-hidden lg:flex xl:h-[520px]"
+        className="flex h-[460px] w-full overflow-hidden xl:h-[520px]"
       >
         {displayedItems.map((item, idx) => {
           const isHovered = hoveredIndex === idx;
@@ -146,15 +150,13 @@ export function ServicesListWithFilter({
               viewport={VIEWPORT}
               transition={{ duration: 0.6, delay: idx * 0.07, ease: EASE }}
               onMouseEnter={() => setHoveredIndex(idx)}
-              className={`group relative h-full min-w-0 overflow-hidden bg-slate-900 transition-[flex-grow,filter,opacity] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                idx > 0 ? 'border-l border-white/15 dark:border-slate-900/60' : ''
-              } ${
-                isHovered
+              className={`group relative h-full min-w-0 overflow-hidden bg-slate-900 transition-[flex-grow,filter,opacity] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${idx > 0 ? 'border-l border-white/15 dark:border-slate-900/60' : ''
+                } ${isHovered
                   ? 'flex-[1.45]'
                   : isAnyHovered
                     ? 'flex-[0.88] brightness-90'
                     : 'flex-1'
-              }`}
+                }`}
             >
               {/* Background Image */}
               {item.imageUrl ? (
@@ -166,9 +168,8 @@ export function ServicesListWithFilter({
                   loading={idx < 4 ? 'eager' : undefined}
                   sizes="(max-width: 1280px) 33vw, 28vw"
                   unoptimized={isRemoteMedia(item.imageUrl) || item.imageUrl.startsWith('/api/media')}
-                  className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    isHovered ? 'scale-[1.06]' : 'scale-100'
-                  }`}
+                  className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${isHovered ? 'scale-[1.06]' : 'scale-100'
+                    }`}
                 />
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-[#0c2348] to-[#081730]" />
@@ -177,43 +178,27 @@ export function ServicesListWithFilter({
               {/* Gradient Overlay */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                  isHovered
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${isHovered
                     ? 'bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-slate-950/45 opacity-100'
                     : 'bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/25 opacity-100'
-                }`}
-              />
-
-              {/* Top Row: Index Badge */}
-              <div className="relative z-10 flex items-center p-6">
-                <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-black tabular-nums transition-all duration-500 ${
-                    isHovered
-                      ? 'bg-[#4EA5FF] text-slate-950 shadow-lg shadow-[#4EA5FF]/30'
-                      : 'border border-white/30 bg-white/10 text-white backdrop-blur-md'
                   }`}
-                >
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-              </div>
+              />
 
               {/* Bottom Content Area */}
               <div className="absolute inset-x-0 bottom-0 z-10 p-6 xl:p-8">
                 <h3
-                  className={`font-black leading-[1.02] tracking-tight text-white transition-all duration-500 ${
-                    isHovered
+                  className={`font-black leading-[1.02] tracking-tight text-white transition-all duration-500 ${isHovered
                       ? 'text-2xl xl:text-3xl'
                       : 'text-xl xl:text-2xl text-white/90'
-                  }`}
+                    }`}
                 >
                   {item.title}
                 </h3>
 
                 {/* Expanded Details Revealed Smoothly on Hover */}
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    isHovered ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${isHovered ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                 >
                   <div className="overflow-hidden">
                     {item.description && (
@@ -258,6 +243,7 @@ export function ServicesListWithFilter({
           );
         })}
       </motion.div>
+      </ParallaxLayer>
 
       {/* Mobile & Tablet Interactive Cards */}
       <div className="grid gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:hidden">
@@ -278,6 +264,7 @@ export function ServicesListWithFilter({
                   src={item.imageUrl}
                   alt={item.title}
                   fill
+                  loading="eager"
                   sizes="(max-width: 640px) 100vw, 50vw"
                   unoptimized={isRemoteMedia(item.imageUrl) || item.imageUrl.startsWith('/api/media')}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -288,24 +275,11 @@ export function ServicesListWithFilter({
 
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
-                  isExpanded
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${isExpanded
                     ? 'bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-slate-950/40'
                     : 'bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/25'
-                }`}
-              />
-
-              <div className="relative z-10 flex items-center justify-between p-4">
-                <span
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-black tabular-nums ${
-                    isExpanded
-                      ? 'bg-[#4EA5FF] text-slate-950'
-                      : 'border border-white/30 bg-white/10 text-white backdrop-blur-md'
                   }`}
-                >
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-              </div>
+              />
 
               <div className="relative z-10 mt-20 p-5">
                 <h3 className="text-xl font-black leading-tight tracking-tight text-white">
@@ -313,9 +287,8 @@ export function ServicesListWithFilter({
                 </h3>
 
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ${
-                    isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ${isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                 >
                   <div className="overflow-hidden">
                     {item.description && (

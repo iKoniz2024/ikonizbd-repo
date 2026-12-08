@@ -4,7 +4,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { Magnet } from '@/components/motion/Magnet';
 import type { SerializedTestimonial } from '@/lib/testimonials';
 
@@ -53,6 +59,30 @@ export function Testimonials({
 
   const count = items.length;
   const hasMultiple = count > 1;
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress: sectionScroll } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothParallax = useSpring(sectionScroll, {
+    stiffness: 240,
+    damping: 28,
+    mass: 0.18,
+  });
+  const leftParallaxY = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [140, -140]);
+  const leftParallaxX = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [-60, 60]);
+  const leftParallaxZ = useTransform(smoothParallax, [0, 0.65, 1], prefersReducedMotion ? [0, 0, 0] : [0, 0, -280]);
+  const leftParallaxScale = useTransform(smoothParallax, [0, 0.65, 1], prefersReducedMotion ? [1, 1, 1] : [1, 1, 0.78]);
+  const leftParallaxOpacity = useTransform(smoothParallax, [0, 0.7, 1], prefersReducedMotion ? [1, 1, 1] : [1, 1, 0.2]);
+
+  const rightParallaxY = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [-140, 140]);
+  const rightParallaxX = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [60, -60]);
+  const rightParallaxZ = useTransform(smoothParallax, [0, 0.65, 1], prefersReducedMotion ? [0, 0, 0] : [0, 0, -240]);
+  const rightParallaxScale = useTransform(smoothParallax, [0, 0.65, 1], prefersReducedMotion ? [1, 1, 1] : [1, 1, 0.82]);
+
+  const avatarsParallaxY = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [220, -220]);
+  const avatarsParallaxX = useTransform(smoothParallax, [0, 1], prefersReducedMotion ? [0, 0] : [-95, 95]);
 
   const backgroundAvatars = useMemo(() => {
     const unique = Array.from(
@@ -172,9 +202,15 @@ export function Testimonials({
         ref={stickyRef}
         className="sticky top-[74px] z-20 overflow-x-clip py-16 sm:py-24"
       >
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12">
+        <div
+          style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
+          className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12"
+        >
           {/* Left Editorial Column */}
-          <div className="lg:col-span-5">
+          <motion.div
+            style={{ y: leftParallaxY, x: leftParallaxX, z: leftParallaxZ, scale: leftParallaxScale, opacity: leftParallaxOpacity }}
+            className="lg:col-span-5 will-change-transform transform-gpu"
+          >
             {badge && (
               <motion.span
                 initial={{ opacity: 0, y: -14 }}
@@ -233,11 +269,18 @@ export function Testimonials({
                 </span>
               )}
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Animated Card Stack + Floating Client Avatars */}
-          <div className="relative lg:col-span-7">
+          <motion.div
+            style={{ y: rightParallaxY, x: rightParallaxX, z: rightParallaxZ, scale: rightParallaxScale }}
+            className="relative lg:col-span-7 will-change-transform transform-gpu"
+          >
             {/* Dynamic Background Client Avatars from MongoDB */}
+            <motion.div
+              style={{ y: avatarsParallaxY, x: avatarsParallaxX }}
+              className="pointer-events-none absolute inset-0 z-0 will-change-transform transform-gpu"
+            >
             {backgroundAvatars.map((avatarUrl, idx) => (
               <motion.div
                 key={`${avatarUrl}-${idx}`}
@@ -257,12 +300,14 @@ export function Testimonials({
                   src={avatarUrl}
                   alt=""
                   fill
+                  loading="eager"
                   sizes="80px"
                   unoptimized={avatarUrl.startsWith('/api/media')}
                   className="object-cover"
                 />
               </motion.div>
             ))}
+            </motion.div>
 
             {/* Card Stack Stage */}
             <div className="relative z-10 mx-auto h-[270px] w-full max-w-[500px] sm:h-[250px]">
@@ -299,6 +344,7 @@ export function Testimonials({
                               src={item.avatar}
                               alt={item.clientName}
                               fill
+                              loading="eager"
                               sizes="48px"
                               unoptimized={item.avatar.startsWith('/api/media')}
                               className="object-cover"
@@ -319,7 +365,7 @@ export function Testimonials({
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
