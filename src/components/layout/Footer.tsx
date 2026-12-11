@@ -66,7 +66,7 @@ export function FooterContent({
           MAIN FOOTER: Matches Navbar Surface & Theme
          ========================================================================= */}
       <div className="w-full bg-[#F5F7FA] dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-t border-slate-200/80 dark:border-slate-800/80 pt-16 pb-14 flex-grow flex flex-col justify-center">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 w-full">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-10 lg:px-12 w-full">
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
 
@@ -241,9 +241,9 @@ export function FooterContent({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full bg-white/80 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 pt-6 pb-24 md:pb-6 border-t border-slate-200/80 dark:border-slate-800/80"
+        className="w-full bg-white/80 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 pt-6 pb-20 lg:pb-6 border-t border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-normal">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-normal">
           <div className="text-center sm:text-left text-slate-600 dark:text-slate-400">
             &copy; {new Date().getFullYear()} {settings.companyName}. All rights reserved.
           </div>

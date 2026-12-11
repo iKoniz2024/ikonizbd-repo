@@ -77,7 +77,7 @@ export function FinalCTA({
         {/* Fixed Foreground CTA Content */}
         <motion.div
           style={{ y: contentY, z: contentZ, scale: contentScale, opacity: contentOpacity }}
-          className="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10 will-change-transform transform-gpu"
+          className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-10 will-change-transform transform-gpu"
         >
           <motion.h2
             initial={{ opacity: 0, y: 22 }}

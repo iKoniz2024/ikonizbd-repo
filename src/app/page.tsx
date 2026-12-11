@@ -80,7 +80,7 @@ export default async function HomePage() {
   };
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       {orderedSections.map((section) => {
         switch (section.id) {
           case 'hero':

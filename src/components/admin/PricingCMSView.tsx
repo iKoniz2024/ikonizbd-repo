@@ -190,7 +190,7 @@ export default function PricingCMSView({
   return (
     <div className="space-y-6">
       {/* Top Banner & Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <h2 className="text-lg font-bold flex items-center gap-2">
             <Tag className="w-5 h-5 text-sky-600" />
@@ -435,8 +435,8 @@ export default function PricingCMSView({
       {/* MODAL: ADD / EDIT PACKAGE */}
       {/* ========================================================= */}
       {modalOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 space-y-5 sm:p-6">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto no-scrollbar p-4 space-y-5 sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Tag className="w-4 h-4 text-sky-600" />
@@ -626,7 +626,7 @@ export default function PricingCMSView({
                   </button>
                 </div>
 
-                <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                <div className="space-y-1.5 max-h-36 overflow-y-auto no-scrollbar pr-1">
                   {form.features.map((feat, idx) => (
                     <div
                       key={idx}
@@ -728,7 +728,7 @@ export default function PricingCMSView({
       {/* DELETE CONFIRMATION DIALOG */}
       {/* ========================================================= */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150">
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-950/60 text-red-600 mx-auto flex items-center justify-center">
               <Trash2 className="w-6 h-6" />

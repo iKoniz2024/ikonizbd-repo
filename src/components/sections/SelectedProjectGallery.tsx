@@ -302,7 +302,7 @@ function StickyTwoColumnShowcase({
       >
         <div
           ref={stageRef}
-          className="relative mx-auto h-[600px] sm:h-[680px] lg:h-[760px] max-w-[1520px] overflow-hidden px-4 sm:px-8 lg:px-10"
+          className="relative mx-auto h-[600px] sm:h-[680px] lg:h-[min(calc(100vh-88px),760px)] lg:min-h-[540px] max-w-[1520px] overflow-hidden px-4 sm:px-8 lg:px-10"
         >
           {/* Two-Column Opposite-Scroll Gallery on the Left */}
           <div
@@ -355,10 +355,10 @@ function StickyTwoColumnShowcase({
           </div>
 
           {/* Overlapping Giant Editorial Typography */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 lg:justify-start lg:pl-[18%]">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-3.5 sm:px-6 lg:justify-start lg:pl-[18%]">
             <div
               ref={textGroupRef}
-              className="pointer-events-auto max-w-4xl rounded-2xl bg-white/85 p-5 text-center backdrop-blur-xs dark:bg-slate-950/85 lg:bg-transparent lg:p-0 lg:text-right lg:backdrop-blur-none will-change-transform"
+              className="pointer-events-auto max-w-4xl rounded-2xl bg-white/85 p-4 sm:p-5 text-center backdrop-blur-xs dark:bg-slate-950/85 lg:bg-transparent lg:p-0 lg:text-right lg:backdrop-blur-none will-change-transform"
             >
               <p
                 ref={eyebrowRef}
@@ -374,13 +374,13 @@ function StickyTwoColumnShowcase({
                 }}
                 className="font-heading font-black leading-[0.86] tracking-[-0.03em] text-slate-950 dark:text-white"
               >
-                <span className="block font-black text-6xl sm:text-8xl lg:text-[7.5rem] xl:text-[9rem]">
+                <span className="block font-black text-5xl sm:text-8xl lg:text-[6rem] xl:text-[8.25rem] 2xl:text-[9rem]">
                   Selected
                 </span>
-                <span className="block font-black text-5xl sm:text-7xl lg:text-[6rem] xl:text-[7.25rem]">
+                <span className="block font-black text-4xl sm:text-7xl lg:text-[4.85rem] xl:text-[6.5rem] 2xl:text-[7.25rem]">
                   Project
                 </span>
-                <span className="block font-black text-4xl italic text-[#207BFF] dark:text-[#4EA5FF] sm:text-6xl lg:text-[4.85rem] xl:text-[5.75rem]">
+                <span className="block font-black text-3xl italic text-[#207BFF] dark:text-[#4EA5FF] sm:text-6xl lg:text-[4rem] xl:text-[5.25rem] 2xl:text-[5.75rem]">
                   Gallery.
                 </span>
               </h2>

@@ -175,8 +175,8 @@ export function CategoryCMSView({
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/70 p-4">
-          <form onSubmit={saveCategory} className="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-5 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xl sm:p-6">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-slate-950/70 p-3 sm:p-4">
+          <form onSubmit={saveCategory} className="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-5 overflow-y-auto no-scrollbar rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">{editing ? 'Edit Category' : 'Add Category'}</h3>
               <button type="button" onClick={() => setModalOpen(false)} aria-label="Close category form" className="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">

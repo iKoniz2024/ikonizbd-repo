@@ -282,7 +282,7 @@ export default function AboutCMSView({
   return (
     <div className="space-y-6">
       {/* Header & Save Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <h2 className="text-lg font-bold flex items-center gap-2">
             <Users className="w-5 h-5 text-sky-600" />
@@ -347,7 +347,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 1: HERO HEADER */}
       {/* ========================================================= */}
       {subTab === 'hero' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             Top section
           </h3>
@@ -474,7 +474,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 3: OUR STORY */}
       {/* ========================================================= */}
       {subTab === 'story' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             Company Story & Heritage
           </h3>
@@ -607,7 +607,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 4: MISSION & VISION */}
       {/* ========================================================= */}
       {subTab === 'missionVision' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             Company Mission & Vision
           </h3>
@@ -630,7 +630,7 @@ export default function AboutCMSView({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 space-y-3">
+            <div className="p-3.5 sm:p-5 rounded-2xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 space-y-3">
               <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold text-sm">
                 <Target className="w-4 h-4" />
                 <span>Mission Statement</span>
@@ -728,7 +728,7 @@ export default function AboutCMSView({
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 space-y-3">
+            <div className="p-3.5 sm:p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 space-y-3">
               <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
                 <Globe className="w-4 h-4" />
                 <span>Vision Statement</span>
@@ -833,7 +833,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 5: COMPANY VALUES */}
       {/* ========================================================= */}
       {subTab === 'values' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -908,7 +908,7 @@ export default function AboutCMSView({
             {settings.values.items.map((val, idx) => (
               <div
                 key={val.id || idx}
-                className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 relative group"
+                className="p-3.5 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 relative group"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-sky-600">Value #{idx + 1}</span>
@@ -963,7 +963,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 6: KEY STATISTICS */}
       {/* ========================================================= */}
       {subTab === 'stats' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -1045,7 +1045,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 8: TEAM MEMBERS */}
       {/* ========================================================= */}
       {subTab === 'team' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -1120,7 +1120,7 @@ export default function AboutCMSView({
             {settings.team.members.map((member, idx) => (
               <div
                 key={member.id || idx}
-                className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3"
+                className="p-3 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-sky-600">Member #{idx + 1}</span>
@@ -1133,7 +1133,7 @@ export default function AboutCMSView({
                   </button>
                 </div>
 
-                <div className="flex gap-4 items-start">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start">
                   <div className="w-20 h-20 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
                     {member.photo ? (
                       <img
@@ -1147,11 +1147,11 @@ export default function AboutCMSView({
                       </div>
                     )}
                   </div>
-                  <div className="flex-1 space-y-2">
+                  <div className="w-full min-w-0 flex-1 space-y-2">
                     <button
                       type="button"
                       onClick={() => onOpenMediaPicker('about-team', idx)}
-                      className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <ImageIcon className="w-3 h-3" />
                       <span>Select Photo from Gallery</span>
@@ -1313,7 +1313,7 @@ export default function AboutCMSView({
       {/* SUB-TAB 9: SEO & METADATA */}
       {/* ========================================================= */}
       {subTab === 'seo' && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 space-y-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             Search & sharing
           </h3>
@@ -1432,8 +1432,8 @@ export default function AboutCMSView({
 
       {/* Add Team Member Modal */}
       {memberModalOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto no-scrollbar p-4 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Add Team Member</h3>
               <button

@@ -85,7 +85,7 @@ export function ServicesListWithFilter({
     >
       {showSectionIntro && (
         <ParallaxLayer yRange={[-95, 95]}>
-        <div className="mx-auto mb-10 max-w-3xl px-4 text-center sm:px-6 lg:mb-12 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl px-3.5 text-center sm:px-6 lg:mb-12 lg:px-8">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -246,7 +246,7 @@ export function ServicesListWithFilter({
       </ParallaxLayer>
 
       {/* Mobile & Tablet Interactive Cards */}
-      <div className="grid gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:hidden">
+      <div className="grid gap-3 px-3 sm:grid-cols-2 sm:px-6 lg:hidden">
         {displayedItems.map((item, idx) => {
           const isExpanded = mobileActiveIndex === idx;
           return (

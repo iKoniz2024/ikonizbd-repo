@@ -129,7 +129,7 @@ export function GalleryCMSView({
 
       {activeSection === 'pages' ? <PageGalleryManager files={files} /> : (
       <>
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
@@ -331,8 +331,8 @@ export function GalleryCMSView({
       </section>
 
       {viewingFile && (
-        <div className="fixed inset-0 z-[75] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-3 sm:p-4 backdrop-blur-sm">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-4xl space-y-4 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div className="fixed inset-0 z-[75] flex items-center justify-center overflow-hidden bg-slate-950/80 p-3 sm:p-4 backdrop-blur-sm">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-4xl space-y-4 overflow-y-auto no-scrollbar rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-5">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <h3 className="truncate text-lg font-bold text-slate-900 dark:text-white">{viewingFile.title}</h3>
@@ -389,8 +389,8 @@ export function GalleryCMSView({
       )}
 
       {editingFile && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 sm:p-4 backdrop-blur-sm">
-          <form onSubmit={saveDetails} className="max-h-[calc(100dvh-2rem)] w-full max-w-lg space-y-4 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-slate-950/70 p-3 sm:p-4 backdrop-blur-sm">
+          <form onSubmit={saveDetails} className="max-h-[calc(100dvh-2rem)] w-full max-w-lg space-y-4 overflow-y-auto no-scrollbar rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-6">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Edit Image Details</h3>
               <button type="button" onClick={() => setEditingFile(null)} aria-label="Close image details" className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">

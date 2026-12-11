@@ -104,7 +104,7 @@ export function PageHero({
 
       {/* Hero content */}
       <ParallaxLayer yRange={[-110, 120]} className="relative z-10 w-full">
-      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 text-center flex flex-col items-center justify-center w-full">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-10 text-center flex flex-col items-center justify-center w-full">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <motion.div
             initial={{ opacity: 0, x: -32 }}

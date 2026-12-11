@@ -344,7 +344,7 @@ export function PageGalleryManager({ files }: PageGalleryManagerProps) {
             {files.length ? 'No images match your search.' : 'Upload images to the library first.'}
           </div>
         ) : (
-          <div className="grid max-h-[34rem] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid max-h-[34rem] grid-cols-2 gap-3 overflow-y-auto no-scrollbar pr-1 sm:grid-cols-3 lg:grid-cols-4">
             {filteredFiles.map((file) => {
               const assigned = assignedFilenames.has(file.filename);
               const selected = selectedFilenames.includes(file.filename);

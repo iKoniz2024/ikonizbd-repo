@@ -209,7 +209,7 @@ export function PortfolioClientView({
 
   if (projects.length === 0) {
     return (
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+      <section className="mx-auto max-w-3xl px-3.5 sm:px-6 py-20 sm:py-24 text-center">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
           Portfolio projects are being updated
         </h2>
@@ -229,7 +229,7 @@ export function PortfolioClientView({
   return (
     <section
       aria-label="Portfolio Showcase"
-      className="relative bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 dark:bg-slate-950"
+      className="relative bg-white px-3 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24 dark:bg-slate-950"
     >
       <div className="mx-auto max-w-7xl">
         {/* Minimal Filter Bar */}

@@ -128,7 +128,7 @@ export function HomeGalleryOverlay() {
       onMouseLeave={() => {
         isPausedRef.current = false;
       }}
-      className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
+      className="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 pt-14 pb-16 text-center sm:px-6"
     >
       <div className="w-full max-w-3xl">
         <AnimatePresence mode="wait">

@@ -91,7 +91,7 @@ export function AdminConfirmModal({
   const loadingText = isDelete ? 'Deleting...' : 'Saving...';
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-150 sm:p-6">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-150 sm:p-6">
       <div
         ref={dialogRef}
         tabIndex={-1}
@@ -100,7 +100,7 @@ export function AdminConfirmModal({
         aria-labelledby="admin-confirm-title"
         aria-describedby="admin-confirm-message"
         aria-busy={isLoading}
-        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 text-center space-y-4 sm:p-6"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto no-scrollbar bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 text-center space-y-4 sm:p-6"
       >
         {/* Animated Icon Header */}
         <div

@@ -112,7 +112,7 @@ export function StatsSection({ stats }: { stats: HomepageSettings['stats'] }) {
           className="h-full w-full bg-[radial-gradient(circle_at_30%_50%,rgba(32,123,255,0.28),transparent_55%),radial-gradient(circle_at_75%_50%,rgba(78,165,255,0.22),transparent_50%)]"
         />
       </ParallaxLayer>
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-4 px-6 sm:gap-6 sm:px-10 lg:grid-cols-4 lg:px-12">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-3 px-3.5 sm:gap-6 sm:px-10 lg:grid-cols-4 lg:px-12">
         {stats.map((stat, index) => (
           <ParallaxLayer
             key={`${stat.value}-${stat.label}`}
@@ -126,7 +126,7 @@ export function StatsSection({ stats }: { stats: HomepageSettings['stats'] }) {
             className="h-full"
           >
             <Tilt maxTilt={7} scale={1.02} className="h-full rounded-2xl">
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-6 text-center backdrop-blur-sm transition-all duration-500 hover:border-[#4EA5FF]/50 hover:bg-white/[0.1] hover:shadow-[0_18px_36px_-14px_rgba(32,123,255,0.35)]">
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-5 sm:px-5 sm:py-6 text-center backdrop-blur-sm transition-all duration-500 hover:border-[#4EA5FF]/50 hover:bg-white/[0.1] hover:shadow-[0_18px_36px_-14px_rgba(32,123,255,0.35)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#207BFF] to-[#4EA5FF] transition-transform duration-500 group-hover:scale-x-100"

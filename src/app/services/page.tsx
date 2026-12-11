@@ -28,7 +28,7 @@ export default async function ServicesPage() {
   const image = pageGallery[0]?.url || heroImage?.gallery?.[0] || heroImage?.afterImage || heroImage?.beforeImage || '';
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       <PageHero
         badge="Services & Pricing"
         title="Services & Pricing for Every Detail"
@@ -43,7 +43,7 @@ export default async function ServicesPage() {
 
       {packages.length > 0 && (
         <section id="pricing" className="overflow-x-clip bg-[#F5F7FA] py-20 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
-          <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div className="mx-auto max-w-7xl px-3.5 sm:px-10 lg:px-12">
             <ParallaxLayer yRange={[-90, 90]}>
             <header className="mx-auto mb-10 max-w-2xl text-center">
               <InView direction="down" distance={16} duration={0.5}>
@@ -79,7 +79,7 @@ export default async function ServicesPage() {
                 >
                   <Tilt maxTilt={5} scale={1.015} className="flex w-full rounded-3xl">
                     <article
-                      className={`group flex w-full flex-col rounded-3xl border p-7 transition-all duration-500 hover:border-[#4EA5FF]/70 hover:shadow-[0_24px_48px_-16px_rgba(32,123,255,0.22)] ${pkg.isPopular
+                      className={`group flex w-full flex-col rounded-3xl border p-4 sm:p-7 transition-all duration-500 hover:border-[#4EA5FF]/70 hover:shadow-[0_24px_48px_-16px_rgba(32,123,255,0.22)] ${pkg.isPopular
                         ? 'border-[#207BFF] bg-white shadow-lg shadow-[#207BFF]/10 dark:bg-slate-950'
                         : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950'
                         }`}
@@ -206,7 +206,7 @@ export default async function ServicesPage() {
                 >
                   <Tilt maxTilt={5} scale={1.015} className="flex w-full rounded-3xl">
                     <article
-                      className="group flex w-full flex-col rounded-3xl border border-slate-200 bg-[#F5F7FA] p-6 transition-all duration-500 hover:border-[#4EA5FF]/70 hover:shadow-[0_24px_48px_-16px_rgba(32,123,255,0.22)] dark:border-slate-800 dark:bg-slate-900"
+                      className="group flex w-full flex-col rounded-3xl border border-slate-200 bg-[#F5F7FA] p-4 sm:p-6 transition-all duration-500 hover:border-[#4EA5FF]/70 hover:shadow-[0_24px_48px_-16px_rgba(32,123,255,0.22)] dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>

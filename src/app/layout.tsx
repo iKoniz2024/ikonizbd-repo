@@ -6,6 +6,7 @@ import { SiteContentSync } from '@/components/providers/SiteContentSync';
 import { ModalProvider } from '@/lib/context/ModalContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { PublicSiteChrome } from '@/components/layout/PublicSiteChrome';
 import { QuoteModal } from '@/components/modals/QuoteModal';
 import { FloatingScrollBtns } from '@/components/layout/FloatingScrollBtns';
 import { MobileQuickActions } from '@/components/layout/MobileQuickActions';
@@ -130,18 +131,22 @@ export default async function RootLayout({
         >
           <SiteContentSync initialDbConnected={isMongoConnected()} />
           <ModalProvider>
-            <Header initialSettings={contactSettings || undefined} />
-            <div className="flex-1">
+            <PublicSiteChrome>
+              <Header initialSettings={contactSettings || undefined} />
+            </PublicSiteChrome>
+            <div className="flex-1 min-w-0 overflow-x-clip">
               {children}
             </div>
-            <Footer
-              initialSettings={contactSettings || undefined}
-              initialServices={services}
-              galleryImages={footerGalleryImages}
-            />
-            <QuoteModal defaultEmail={contactSettings?.primaryEmail} />
-            <FloatingScrollBtns />
-            <MobileQuickActions initialSettings={contactSettings || undefined} />
+            <PublicSiteChrome>
+              <Footer
+                initialSettings={contactSettings || undefined}
+                initialServices={services}
+                galleryImages={footerGalleryImages}
+              />
+              <QuoteModal defaultEmail={contactSettings?.primaryEmail} />
+              <FloatingScrollBtns />
+              <MobileQuickActions initialSettings={contactSettings || undefined} />
+            </PublicSiteChrome>
           </ModalProvider>
         </ThemeProvider>
       </body>

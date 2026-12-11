@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white text-slate-900 font-sans selection:bg-[#207BFF] selection:text-white min-h-screen">
+    <div className="bg-white text-slate-900 font-sans selection:bg-[#207BFF] selection:text-white min-h-screen overflow-x-clip">
       <PageHero
         image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=85"
         badge="Privacy & Security"

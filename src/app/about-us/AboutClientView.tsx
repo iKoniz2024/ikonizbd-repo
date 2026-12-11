@@ -595,7 +595,7 @@ function ValuesFlowSection({
   return (
     <section
       id="values"
-      className="relative overflow-hidden bg-[#F5F7FA] px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-900/50"
+      className="relative overflow-hidden bg-[#F5F7FA] px-3.5 py-16 sm:px-8 lg:py-28 dark:bg-slate-900/50"
     >
       <div className="mx-auto max-w-6xl">
         <ParallaxLayer yRange={[-90, 90]}>
@@ -1113,7 +1113,7 @@ function PinnedStorySection({
       </div>
 
       {/* Mobile & Tablet Clean Stacked Layout */}
-      <div className="px-6 py-20 sm:px-8 lg:hidden">
+      <div className="px-3.5 py-16 sm:px-8 lg:hidden">
         <div className="mx-auto max-w-3xl">
           {settings.story.badge && (
             <div className="flex items-center gap-3">
@@ -1201,7 +1201,7 @@ export function AboutClientView({
         <section
           key={id}
           id={id}
-          className="relative overflow-hidden bg-white px-6 pb-24 pt-16 sm:px-8 sm:pt-20 lg:pb-28 lg:pt-24 dark:bg-slate-950"
+          className="relative overflow-hidden bg-white px-3.5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-28 lg:pt-24 dark:bg-slate-950"
         >
           <div className="relative mx-auto grid max-w-7xl items-stretch gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
             {/* Left Column: Clean Editorial Photo */}
@@ -1365,7 +1365,7 @@ export function AboutClientView({
         <section
           key={id}
           id={id}
-          className="bg-[#F5F7FA] px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-900/60"
+          className="bg-[#F5F7FA] px-3.5 py-16 sm:px-8 lg:py-28 dark:bg-slate-900/60"
         >
           <div className="mx-auto max-w-7xl">
             <ParallaxLayer yRange={[-90, 90]}>
@@ -1408,7 +1408,7 @@ export function AboutClientView({
         <section
           key={id}
           id={id}
-          className="relative overflow-hidden bg-white px-6 py-20 sm:px-8 lg:py-28 dark:bg-slate-950"
+          className="relative overflow-hidden bg-white px-3.5 py-16 sm:px-8 lg:py-28 dark:bg-slate-950"
         >
           <div className="relative mx-auto max-w-7xl">
             <ParallaxLayer yRange={[-90, 90]}>
@@ -1451,7 +1451,7 @@ export function AboutClientView({
                     whileInView={{ opacity: 1, y: 0, x: 0 }}
                     viewport={VIEWPORT}
                     transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
-                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-gradient-to-br from-[#F5F7FA] via-white to-[#4EA5FF]/10 p-7 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.18)] transition-all duration-500 hover:-translate-y-1 hover:border-[#4EA5FF]/80 hover:shadow-[0_28px_56px_-26px_rgba(32,123,255,0.24)] sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-[#0c2348]/40 dark:hover:border-[#4EA5FF]/50"
+                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-gradient-to-br from-[#F5F7FA] via-white to-[#4EA5FF]/10 p-4 sm:p-8 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.18)] transition-all duration-500 hover:-translate-y-1 hover:border-[#4EA5FF]/80 hover:shadow-[0_28px_56px_-26px_rgba(32,123,255,0.24)] dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-[#0c2348]/40 dark:hover:border-[#4EA5FF]/50"
                   >
                     <div
                       aria-hidden="true"

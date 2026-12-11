@@ -166,7 +166,7 @@ export function BeforeAfterSlider({
 
   return (
     <section className="overflow-x-clip bg-[#F5F7FA] py-20 dark:bg-slate-900">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-10 lg:px-12">
         <ParallaxLayer yRange={[-90, 90]}>
         <header className="mx-auto max-w-3xl text-center">
           <motion.p

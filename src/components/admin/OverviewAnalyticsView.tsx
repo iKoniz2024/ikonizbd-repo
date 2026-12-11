@@ -311,7 +311,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Top Header & Range Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
@@ -490,7 +490,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
       </div>
 
       {/* Inquiry Channels Breakdown Bar */}
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">
@@ -536,7 +536,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
       {/* Charts Section: Trend Area Chart & Monthly Bar Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Trend Area Chart (2 cols) */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
@@ -563,7 +563,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
         </div>
 
         {/* Monthly Volume Comparison (1 col) */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">
               Monthly Volume
@@ -588,7 +588,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
         {/* Left Column: Top Services & Recent Inquiries */}
         <div className="lg:col-span-2 space-y-6">
           {/* Top Requested Services */}
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
@@ -644,7 +644,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
           </div>
 
           {/* Recent Inquiries Quick Table */}
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
@@ -744,7 +744,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
         {/* Right Column: Quick Action Launcher & Recent Admin Activity */}
         <div className="space-y-6">
           {/* Quick Action Navigation Grid */}
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">
               Quick actions
             </h3>
@@ -860,7 +860,7 @@ export function OverviewAnalyticsView({ onNavigateTab }: OverviewAnalyticsViewPr
           </div>
 
           {/* Recent Admin Activity Feed */}
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">
               Recent Activity Feed
             </h3>

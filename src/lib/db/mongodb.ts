@@ -354,10 +354,15 @@ export async function getMongoClient(): Promise<MongoClient> {
     throw new Error('MongoDB cooldown active. Falling back to static/cached data.');
   }
 
+  const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build';
   const parsedTimeout = parseInt(process.env.MONGODB_TIMEOUT_MS || '10000', 10);
-  const timeoutMs = Number.isFinite(parsedTimeout) ? Math.max(parsedTimeout, 10000) : 10000;
-  const maxPoolSize = parseInt(process.env.MONGODB_MAX_POOL_SIZE || '20', 10);
-  const minPoolSize = parseInt(process.env.MONGODB_MIN_POOL_SIZE || '2', 10);
+  const timeoutMs = isBuildPhase
+    ? 4000
+    : Number.isFinite(parsedTimeout)
+      ? Math.max(parsedTimeout, 10000)
+      : 10000;
+  const maxPoolSize = isBuildPhase ? 3 : parseInt(process.env.MONGODB_MAX_POOL_SIZE || '20', 10);
+  const minPoolSize = isBuildPhase ? 0 : parseInt(process.env.MONGODB_MIN_POOL_SIZE || '2', 10);
 
   const isAtlas = currentUri.includes('mongodb.net') || currentUri.includes('replicaSet');
 
@@ -385,7 +390,9 @@ export async function getMongoClient(): Promise<MongoClient> {
       if (!globalThis._mongoDb) {
         const database = c.db(dbName || undefined);
         globalThis._mongoDb = database;
-        ensureIndexes(database);
+        if (!isBuildPhase) {
+          ensureIndexes(database);
+        }
       }
       return c;
     })

@@ -28,7 +28,7 @@ export function FloatingScrollBtns() {
   if (!showTopBtn) return null;
 
   return (
-    <div className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40 flex flex-col gap-2">
+    <div className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-40 flex flex-col gap-2">
       <button
         onClick={scrollToTop}
         className="w-11 h-11 rounded-full bg-[#207BFF] backdrop-blur text-white flex items-center justify-center shadow-lg shadow-[#207BFF]/25 hover:bg-[#4EA5FF] transition-colors active:scale-95 border border-[#4EA5FF]/40"

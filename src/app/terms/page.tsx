@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function TermsOfServicePage() {
   return (
-    <div className="bg-white text-slate-900 font-sans selection:bg-[#207BFF] selection:text-white min-h-screen">
+    <div className="bg-white text-slate-900 font-sans selection:bg-[#207BFF] selection:text-white min-h-screen overflow-x-clip">
       {/* Hero Window with Parallax and Text Reveal */}
       <PageHero
         image="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=85"

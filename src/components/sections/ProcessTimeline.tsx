@@ -152,7 +152,7 @@ export function ProcessTimeline({ process }: { process: ProcessSettings }) {
       aria-label="Workflow steps"
       className="overflow-x-clip bg-white py-20 dark:bg-slate-950 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-10 lg:px-12">
         <ParallaxLayer yRange={[-100, 100]}>
         <header className="mx-auto max-w-3xl text-center">
           {process.badge && (

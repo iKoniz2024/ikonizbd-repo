@@ -200,11 +200,11 @@ export function Testimonials({
     >
       <div
         ref={stickyRef}
-        className="sticky top-[74px] z-20 overflow-x-clip py-16 sm:py-24"
+        className="sticky top-[74px] z-20 overflow-x-clip py-14 sm:py-20 lg:py-16 xl:py-24"
       >
         <div
           style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
-          className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12"
+          className="mx-auto grid max-w-7xl items-center gap-10 sm:gap-12 px-3.5 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12"
         >
           {/* Left Editorial Column */}
           <motion.div

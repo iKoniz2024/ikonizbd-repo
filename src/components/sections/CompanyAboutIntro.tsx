@@ -81,7 +81,7 @@ export function CompanyAboutIntro({
       aria-label="About our company"
       className="relative overflow-x-clip bg-white py-20 dark:bg-slate-950 sm:py-24"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 sm:gap-12 px-3.5 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
         {/* Left Medium-Sized Vertically Centered Image Column */}
         <motion.div
           initial={{ opacity: 0, x: -32 }}
@@ -124,8 +124,8 @@ export function CompanyAboutIntro({
               </div>
             </Tilt>
 
-            {/* Animated Living Play / About Link Button: Half Inside, Half Outside Right Edge */}
-            <div className="absolute bottom-8 right-0 z-20 translate-x-1/2 sm:bottom-10">
+            {/* Animated Living Play / About Link Button: Half Inside, Half Outside Right Edge on sm+ */}
+            <div className="absolute bottom-6 right-3 z-20 sm:bottom-10 sm:right-0 sm:translate-x-1/2">
               <div className="relative flex items-center justify-center">
                 {/* Expanding Small-to-Big Glowing Circle Balls */}
                 <motion.span

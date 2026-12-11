@@ -340,7 +340,7 @@ export function InquiriesCMSView({ onShowToast }: InquiriesCMSViewProps) {
   return (
     <div className="space-y-6">
       {/* 1. Header & Quick Statistics */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
@@ -793,8 +793,8 @@ export function InquiriesCMSView({ onShowToast }: InquiriesCMSViewProps) {
       {/* INQUIRY DETAILS & INTERNAL NOTES MODAL */}
       {/* ================================================================= */}
       {selectedInquiry && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-6 max-h-[calc(100dvh-2rem)] overflow-y-auto">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-6 max-h-[calc(100dvh-2rem)] overflow-y-auto no-scrollbar">
             {/* Header */}
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
@@ -963,7 +963,7 @@ export function InquiriesCMSView({ onShowToast }: InquiriesCMSViewProps) {
               </div>
 
               {/* Notes timeline */}
-              <div className="space-y-2 max-h-48 overflow-y-auto">
+              <div className="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
                 {selectedInquiry.internalNotes.length === 0 ? (
                   <p className="text-xs text-slate-400 italic p-3 text-center bg-slate-50 dark:bg-slate-950 rounded-xl">
                     No internal notes logged yet. Use the form below to record team updates.
@@ -1055,7 +1055,7 @@ export function InquiriesCMSView({ onShowToast }: InquiriesCMSViewProps) {
       {/* DELETE CONFIRMATION DIALOG */}
       {/* ================================================================= */}
       {deleteId && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center mx-auto">
               <Trash2 className="w-6 h-6" />

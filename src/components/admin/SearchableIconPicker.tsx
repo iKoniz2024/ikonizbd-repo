@@ -80,7 +80,7 @@ export function SearchableIconPicker({
               No icons matching &ldquo;{query}&rdquo;
             </p>
           ) : (
-            <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-52 overflow-y-auto pr-1">
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-52 overflow-y-auto no-scrollbar pr-1">
               {filteredIcons.map((iconName) => {
                 const isSelected = resolvedValue === iconName || value === iconName;
                 return (

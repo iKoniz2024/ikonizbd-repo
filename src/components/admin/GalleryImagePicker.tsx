@@ -63,8 +63,8 @@ export function GalleryImagePicker({
   };
 
   return (
-    <div className="fixed inset-0 z-[85] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-3 sm:p-4 backdrop-blur-sm">
-      <div className="relative my-4 max-h-[calc(100dvh-2rem)] w-full max-w-4xl space-y-5 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:my-8 sm:p-6 lg:p-8">
+    <div className="fixed inset-0 z-[85] flex items-center justify-center overflow-hidden bg-slate-950/75 p-3 sm:p-4 backdrop-blur-sm">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-4xl space-y-5 overflow-y-auto no-scrollbar rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:p-8">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
           <div>
             <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
@@ -134,7 +134,7 @@ export function GalleryImagePicker({
             {files.length ? 'No images match your search.' : 'No images yet. Upload one above.'}
           </div>
         ) : (
-          <div className="grid max-h-[50vh] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid max-h-[50vh] grid-cols-2 gap-3 overflow-y-auto no-scrollbar pr-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filteredFiles.map((file) => (
               <button
                 key={file._id}

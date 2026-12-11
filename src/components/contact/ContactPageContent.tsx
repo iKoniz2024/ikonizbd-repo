@@ -225,7 +225,7 @@ export function ContactPageContent({
       {/* ========================================================= */}
       <section
         ref={sectionRef}
-        className="relative px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-24 lg:pt-36"
+        className="relative px-3 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-24 lg:pt-36"
       >
         {/* Subtle Dot Grid Backdrop */}
         <motion.div
@@ -331,7 +331,7 @@ export function ContactPageContent({
               viewport={VIEWPORT}
               transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
             >
-              <div className="h-full rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.16)] ring-1 ring-slate-200/70 backdrop-blur-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900/90 dark:ring-slate-800">
+              <div className="h-full rounded-3xl border border-white/90 bg-white/80 p-4 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.16)] ring-1 ring-slate-200/70 backdrop-blur-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900/90 dark:ring-slate-800">
                 <AnimatePresence mode="wait">
                   {status === 'success' ? (
                     <motion.div
@@ -578,7 +578,7 @@ export function ContactPageContent({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-              className="group rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
+              className="group rounded-3xl border border-white/90 bg-white/80 p-4 sm:p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
             >
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#207BFF] dark:bg-[#4EA5FF] dark:text-slate-950">
                 <Mail className="h-4 w-4" />
@@ -617,7 +617,7 @@ export function ContactPageContent({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.6, delay: 0.16, ease: EASE }}
-              className="group rounded-3xl border border-white/90 bg-white/80 p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
+              className="group rounded-3xl border border-white/90 bg-white/80 p-4 sm:p-6 shadow-[0_18px_40px_-26px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:ring-[#4EA5FF] dark:border-slate-800 dark:bg-slate-900/85 dark:ring-slate-800 dark:hover:ring-[#4EA5FF]/60"
             >
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#207BFF] dark:bg-[#4EA5FF] dark:text-slate-950">
                 <Phone className="h-4 w-4" />

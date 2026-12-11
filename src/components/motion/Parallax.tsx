@@ -106,11 +106,11 @@ export function ParallaxLayer({
     <div
       ref={ref}
       style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
-      className={className}
+      className={`min-w-0 ${className}`}
     >
       <motion.div
         style={{ y, x, z, scale, rotateX, opacity, transformStyle: 'preserve-3d' }}
-        className="w-full h-full will-change-transform transform-gpu"
+        className="w-full min-w-0 h-full will-change-transform transform-gpu"
       >
         {children}
       </motion.div>

@@ -19,7 +19,7 @@ export default async function PortfolioPage() {
   const image = pageGallery[0]?.url || heroProject?.gallery?.[0] || heroProject?.afterImage || heroProject?.beforeImage || '';
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       <PageHero
         badge="Selected work"
         title="A portfolio built on precision"

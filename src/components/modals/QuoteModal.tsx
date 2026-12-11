@@ -78,17 +78,22 @@ export function QuoteModal({ defaultEmail }: { defaultEmail?: string } = {}) {
     };
   }, [isQuoteModalOpen]);
 
-  // Escape closes the modal
+  // Escape closes the modal and lock background page scroll while open
   useEffect(() => {
     if (!isQuoteModalOpen) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
     return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
     };
   }, [isQuoteModalOpen, handleClose]);
 
@@ -133,17 +138,17 @@ export function QuoteModal({ defaultEmail }: { defaultEmail?: string } = {}) {
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
-          className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 overflow-hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
         >
           <motion.div
             initial={{ opacity: 0, y: 34, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8"
+            className="relative w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
           >
         {/* Header */}
-        <div className="bg-gradient-to-r from-slate-950 via-[#0b1f3f] to-slate-950 text-white p-6 sm:p-8 relative border-b border-[#207BFF]/25">
+        <div className="shrink-0 bg-gradient-to-r from-slate-950 via-[#0b1f3f] to-slate-950 text-white p-4 sm:p-8 relative border-b border-[#207BFF]/25">
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
@@ -163,7 +168,7 @@ export function QuoteModal({ defaultEmail }: { defaultEmail?: string } = {}) {
         </div>
 
         {/* Content */}
-        <div className="p-6 sm:p-8">
+        <div className="flex-1 overflow-y-auto no-scrollbar p-4 sm:p-8">
           {submitted ? (
             <div className="text-center py-10 space-y-4">
               <div className="w-16 h-16 rounded-full bg-[#F5F7FA] dark:bg-[#207BFF]/15 text-[#207BFF] dark:text-[#4EA5FF] mx-auto flex items-center justify-center">

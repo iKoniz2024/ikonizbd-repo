@@ -86,7 +86,7 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
         />
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
           {/* Left: Clean Minimal Brand */}
           <Link href="/" className="flex items-center gap-2.5 group min-w-0 shrink-0">
@@ -113,10 +113,10 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
             </span>
           </Link>
 
-          {/* Desktop & Tablet Navigation */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-0.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1.5 border border-slate-200/80 dark:border-slate-800 shadow-sm relative"
+            className="hidden lg:flex items-center gap-0.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1.5 border border-slate-200/80 dark:border-slate-800 shadow-sm relative"
           >
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
@@ -126,7 +126,7 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
                   href={link.href}
                   prefetch={true}
                   onClick={() => handleNavClick(link.href)}
-                  className={`relative px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
                     isActive
                       ? 'text-white'
                       : 'text-slate-700 dark:text-slate-300 hover:text-[#207BFF] dark:hover:text-[#4EA5FF]'
@@ -146,12 +146,12 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
           </nav>
 
           {/* Right: Search Box, Circular Icon Pills & Pill CTA */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <NavbarSearchBox
               isActiveInstance={
                 (variant === 'sticky' && showSticky) || (variant === 'primary' && !showSticky)
               }
-              className="hidden md:block w-32 lg:w-44 xl:w-52"
+              className="hidden lg:block w-32 xl:w-48 2xl:w-52"
             />
 
             {primaryPhone && (
@@ -159,7 +159,7 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
                 href={`tel:${phoneHref}`}
                 title={`Call ${primaryPhone}`}
                 aria-label={`Call ${primaryPhone}`}
-                className="w-10 h-10 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
+                className="hidden xl:flex w-10 h-10 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs items-center justify-center text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
               >
                 <PhoneCall className="w-4 h-4" />
               </a>
@@ -194,8 +194,15 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
             </button>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden shrink-0">
+          {/* Mobile & Tablet Controls */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-[#207BFF] hover:bg-[#4EA5FF] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>Get a Quote</span>
+            </button>
             {mounted && (
               <button
                 type="button"
@@ -235,7 +242,7 @@ export function Header({ initialSettings }: { initialSettings?: ContactSettings 
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden mt-2 mx-4 overflow-hidden rounded-3xl bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-xl"
+            className="lg:hidden mt-2 mx-4 overflow-hidden rounded-3xl bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-xl"
           >
             <div className="px-4 pt-3 pb-5 space-y-1.5">
               <div className="pb-2">

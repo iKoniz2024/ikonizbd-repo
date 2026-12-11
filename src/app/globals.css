@@ -71,6 +71,8 @@ html,
 body {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Custom Scrollbar */

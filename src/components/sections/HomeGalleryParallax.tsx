@@ -49,7 +49,7 @@ export function HomeGalleryParallax({
     >
       <div
         style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
-        className="relative flex h-[520px] sm:h-[600px] lg:h-[88vh] lg:min-h-[620px] w-full items-center justify-center overflow-hidden"
+        className="relative flex h-[520px] sm:h-[600px] lg:h-[min(88vh,760px)] lg:min-h-[520px] w-full items-center justify-center overflow-hidden"
       >
         {/* Background 5-Column Masonry Tracks receding into Z-depth */}
         <motion.div
@@ -68,7 +68,7 @@ export function HomeGalleryParallax({
         {/* Foreground Overlay Text gliding upward & receding into distance */}
         <motion.div
           style={{ y: overlayY, z: overlayZ, scale: overlayScale, rotateX: overlayRotateX, opacity: overlayOpacity }}
-          className="relative z-10 w-full will-change-transform transform-gpu"
+          className="relative z-10 h-full w-full will-change-transform transform-gpu"
         >
           {overlay}
         </motion.div>
